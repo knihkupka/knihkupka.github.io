@@ -1,0 +1,104 @@
+{%- assign shop = site.data.shop -%}
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {% if page.robots %}<meta name="robots" content="{{ page.robots }}">{% endif %}
+  {% seo %}
+  <meta name="theme-color" content="#f7f1eb">
+  <link rel="preload" href="{{ '/assets/fonts/literata-var-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/barlow-300-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/favicon-32x32.png' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/images/favicon-16x16.png' | relative_url }}">
+  <link rel="mask-icon" href="{{ '/assets/images/safari-pinned-tab.svg' | relative_url }}" color="#240f0a">
+  <link rel="manifest" href="{{ '/assets/images/site.webmanifest' | relative_url }}">
+  <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="cd0b8b80-f1f1-48ee-8066-973e0a406b88" async></script>
+  {%- if site.analytics.google.tracking_id %}
+  <script type="text/plain" data-cookieconsent="statistics" async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.google.tracking_id }}"></script>
+  <script type="text/plain" data-cookieconsent="statistics">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ site.analytics.google.tracking_id }}');
+  </script>
+  {%- endif %}
+  {%- if page.schema %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BookStore",
+    "name": {{ shop.long_name | jsonify }},
+    "alternateName": {{ shop.name | jsonify }},
+    "url": {{ site.url | jsonify }},
+    "logo": {{ '/assets/images/logo-primary.svg' | absolute_url | jsonify }},
+    "image": {{ '/assets/images/og.png' | absolute_url | jsonify }},
+    "telephone": {{ shop.phone | jsonify }},
+    "email": {{ shop.email | jsonify }},
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": {{ shop.street | jsonify }},
+      "postalCode": {{ shop.postal_code | jsonify }},
+      "addressLocality": {{ shop.city | jsonify }},
+      "addressCountry": "CZ"
+    },
+    "openingHoursSpecification": [
+      {%- assign daynames = "-,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday" | split: "," -%}
+      {%- assign first = true -%}
+      {%- for h in shop.hours -%}{%- unless h.closed -%}
+      {%- unless first %},{% endunless %}{% assign first = false %}
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": [{% for d in h.days %}"https://schema.org/{{ daynames[d] }}"{% unless forloop.last %},{% endunless %}{% endfor %}], "opens": "{{ h.open | prepend: '0' | slice: -5, 5 }}", "closes": "{{ h.close }}"}
+      {%- endunless -%}{%- endfor %}
+    ],
+    "sameAs": [{{ shop.facebook | jsonify }}]
+  }
+  </script>
+  {%- endif %}
+</head>
+<body class="{{ page.body_class }}">
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
+  {% include sprite.svg %}
+  <header class="bar">
+    <div class="bar__in">
+      <a class="bar__logo" href="{{ '/' | relative_url }}#uvod" aria-label="Knihkupka – na začátek stránky">
+        <img src="{{ '/assets/images/logo-secondary.svg' | relative_url }}" alt="Knihkupka" width="94" height="62">
+      </a>
+      <nav class="bar__nav" aria-label="Hlavní">
+        <a href="{{ '/' | relative_url }}#novinky">Novinky</a>
+        <a href="{{ '/' | relative_url }}#o-nas">O nás</a>
+        <a href="{{ '/' | relative_url }}#navsteva">Návštěva</a>
+      </nav>
+      <a class="bar__tel" href="tel:{{ shop.phone }}" aria-label="Zavolat {{ shop.phone_shown }}">
+        <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>{{ shop.phone_shown }}</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="obsah">
+    {{ content }}
+  </main>
+
+  <footer class="foot" id="kontakt">
+    <div class="wrap foot__grid">
+      <div class="foot__brand">
+        <p class="foot__name">Knihkupka</p>
+        <p>{{ shop.long_name }}<br>{{ shop.street }}, {{ shop.postal_code }} {{ shop.city }}</p>
+      </div>
+      <div class="foot__op">
+        <p class="foot__h">Provozovatel</p>
+        <p>{{ shop.operator.name }}, IČO {{ shop.operator.ico }}<br>{{ shop.operator.address }}</p>
+        <p class="foot__small">{{ shop.operator.note }}</p>
+      </div>
+      <ul class="foot__links">
+        <li><a href="{{ '/privacy-policy/' | relative_url }}">Zásady ochrany osobních údajů</a></li>
+        <li><a href="#" data-cookie-settings>Nastavení cookies</a></li>
+        <li><a href="{{ shop.facebook }}" rel="noopener">Facebook</a></li>
+      </ul>
+    </div>
+    {% include shelf.html %}
+  </footer>
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>

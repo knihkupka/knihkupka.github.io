@@ -1,4 +1,9 @@
 _site
 .sass-cache
+.jekyll-cache
 .jekyll-metadata
 Gemfile.lock
+# Generated at build time by scripts/fetch_facebook.py
+_data/facebook.json
+assets/fb/
+__pycache__/

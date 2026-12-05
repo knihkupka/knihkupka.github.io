@@ -1,116 +1,41 @@
-
-title: knihkupka
-subtitle: knihkupectví v Novém Strašecí
-logo: /assets/images/logo.svg
+# Knihkupka – one-page site, built by .github/workflows/pages.yml
+title: Knihkupka
+tagline: Knihkupectví v Novém Strašecí
+description: Malé knihkupectví v malém městě, ale něco se do něj vejde.
 url: "https://knihkupka.cz"
-baseurl: "/"
+baseurl: ""
+lang: cs_CZ
+logo: /assets/images/logo-primary.svg
+timezone: Europe/Prague
 
-email: knihkupka@knihkupka.cz
-description: Knihkupka, knihkupectví v Novém Strašecí.  
-minimal_mistakes_skin: default
-search: false
-locale: cs-CZ
-
-
-# Build settings
 markdown: kramdown
-remote_theme: mmistakes/minimal-mistakes
-# Outputting
-permalink: /:categories/:title/
-paginate: 5 # amount of posts to show
-paginate_path: /page:num/
-timezone: Europe/Prague # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+permalink: pretty
 
 include:
   - _pages
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - scripts
+  - vendor
+  - .github
 
-# Exclude from processing.
-# The following items will not be processed, by default. Create a custom list
-# to override the default setting.
-# exclude:
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
-
-# Plugins (previously gems:)
 plugins:
-  - jekyll-paginate
+  - jekyll-seo-tag
   - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
-  - jemoji
-  - jekyll-include-cache
-
-author:
-   name   : "Knihkupka, knihkupectví v Novém Strašecí"
-#   avatar : "/assets/images/bio-photo.jpg"
-#   bio    : "My awesome biography constrained to a sentence or two goes here."
-  # links:
-  #   - label: "Website"
-  #     icon: "fas fa-fw fa-link"
-  #     url: "https://"
-  #   - label: "Twitter"
-  #     icon: "fab fa-fw fa-twitter-square"
-  #     url: "https://twitter.com/"
-  #   - label: "GitHub"
-  #     icon: "fab fa-fw fa-github"
-  #     url: "https://github.com/"
-  #   - label: "Instagram"
-  #     icon: "fab fa-fw fa-instagram"
-  #     url: "https://instagram.com/"
-
-footer:
-  links:
-    - label: "Facebook"
-      icon: "fab fa-fw fa-facebook"
-      url: "https://www.facebook.com/knihkupka"
-    - label: "WhatsApp"
-      icon: "fab fa-fw fa-whatsapp"
-      url: "https://wa.me/420607928760"   
-    - label: "tel: 607 928 760"
-      icon: "fas fa-fw fa-phone"
-      url: "tel:+420607928760"         
-    - label: "knihkupka@knihkupka.cz"
-      icon: "fas fa-fw fa-envelope-square"
-      url: "mailto:knihkupka@knihkupka.cz"
-
-atom_feed:
-  hide: true
-
-analytics:
-  provider: google-gtag
-  google:
-    tracking_id: G-N0HHQS2QKD
-    anonymize_ip: false  
 
 defaults:
-  # _posts
-  - scope:
-      path: ""
-      type: posts
-    values:
-      layout: splash
-      # author_profile: true
-      # read_time: true
-      # comments: true
-      # share: true
-      # related: true
-  # _pages
   - scope:
       path: "_pages"
-      type: pages
     values:
-      layout: splash
-     # author_profile: true
+      layout: page
 
-category_archive:
-  type: liquid
-  path: /categories/
-tag_archive:
-  type: liquid
-  path: /tags/
+social:
+  name: Knihkupka
+  links:
+    - https://www.facebook.com/knihkupka
 
+analytics:
+  google:
+    tracking_id: G-N0HHQS2QKD

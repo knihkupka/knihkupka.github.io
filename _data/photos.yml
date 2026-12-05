@@ -1,0 +1,17 @@
+# Shop photos in the "O nás" section, in viewer order.
+# Files: assets/images/shop/NAME.webp (w x h) and NAME-sm.webp (sw px wide).
+# Interior rows are shown at equal height; each photo keeps its proportions.
+rows:
+  - [koutek, beletrie, hry]
+  - [detske, detektivky, regaly]
+front: [ulice, vyloha-napis, vyloha]
+items:
+  koutek: { w: 1200, h: 1600, sw: 600, alt: "Koutek s lavicí, polštáři a regály knih" }
+  beletrie: { w: 1600, h: 1200, sw: 800, alt: "Regály s knihami a stoly s novinkami" }
+  hry: { w: 1080, h: 1600, sw: 540, alt: "Regál s deskovými hrami a knihami pro děti" }
+  detske: { w: 1200, h: 1600, sw: 600, alt: "Dětské knihy a hry u okna" }
+  detektivky: { w: 1600, h: 1227, sw: 800, alt: "Regál s detektivkami a thrillery" }
+  regaly: { w: 1200, h: 1600, sw: 600, alt: "Stěna plná knih" }
+  ulice: { w: 1530, h: 1580, sw: 775, alt: "Výloha knihkupectví z chodníku, ulice v ranní mlze" }
+  vyloha-napis: { w: 1600, h: 1200, sw: 800, alt: "Výloha s nápisem knihkupectví a knihami před ní" }
+  vyloha: { w: 1600, h: 819, sw: 800, alt: "Knihy ve výloze" }
