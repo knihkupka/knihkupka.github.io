@@ -1,0 +1,4 @@
+{%- assign p = site.data.photos.items[include.name] -%}
+<button type="button" class="shot" data-at="{{ include.at }}" style="--r: {{ p.w | times: 1.0 | divided_by: p.h | round: 4 }}" aria-label="Zvětšit fotku: {{ p.alt }}">
+  <img src="{{ '/assets/images/shop/' | append: include.name | append: '-sm.webp' | relative_url }}" srcset="{{ '/assets/images/shop/' | append: include.name | append: '-sm.webp' | relative_url }} {{ p.sw }}w, {{ '/assets/images/shop/' | append: include.name | append: '.webp' | relative_url }} {{ p.w }}w" sizes="{{ include.sizes }}" width="{{ p.w }}" height="{{ p.h }}" alt="{{ p.alt }}" loading="lazy" decoding="async">
+</button>

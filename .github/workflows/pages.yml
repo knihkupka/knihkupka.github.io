@@ -1,0 +1,101 @@
+name: Build and deploy knihkupka.cz
+
+# Builds the site with fresh Facebook posts and deploys it to GitHub Pages.
+# Needs the repository secret FB_PAGE_TOKEN (see scripts/facebook_token.py) and
+# Settings > Pages > Source set to "GitHub Actions".
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: "7 5-20/2 * * *"   # every 2 hours, 6:07–22:07 Prague winter time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      facebook: ${{ steps.fb.outcome }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - run: pip install Pillow
+
+      # The last good set of posts and images, so a Facebook outage never empties the page.
+      - name: Restore last Facebook snapshot
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            _data/facebook.json
+            assets/fb
+          key: facebook-${{ github.run_id }}
+          restore-keys: facebook-
+
+      - name: Fetch Facebook posts
+        id: fb
+        continue-on-error: true
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python3 scripts/fetch_facebook.py
+
+      - name: Save Facebook snapshot
+        if: steps.fb.outcome == 'success'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            _data/facebook.json
+            assets/fb
+          key: facebook-${{ github.run_id }}
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - uses: actions/upload-pages-artifact@v5
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  # Runs after the deploy so the site is always published; the failed run makes
+  # GitHub e-mail the repo owner that the Facebook token needs attention.
+  facebook-check:
+    needs: [build, deploy]
+    if: always() && needs.build.outputs.facebook == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error title=Facebook posts not refreshed::The site was published with the last saved posts. If the log of 'Fetch Facebook posts' mentions the token, refresh it: python3 scripts/facebook_token.py --from-clipboard --github"
+          exit 1
+
+  # GitHub pauses scheduled workflows after 60 days without commits; re-enabling keeps the schedule alive.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/pages.yml/enable"

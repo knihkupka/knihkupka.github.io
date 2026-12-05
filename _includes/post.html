@@ -1,0 +1,35 @@
+{%- assign p = include.post -%}
+{%- assign n = p.total -%}
+{%- if n == 1 %}{% assign noun = "fotka" %}{% elsif n < 5 %}{% assign noun = "fotky" %}{% else %}{% assign noun = "fotek" %}{% endif -%}
+{%- assign flat = "0,9,14,7" | split: "," -%}{%- assign fi = include.i | modulo: 4 -%}
+{%- capture alt -%}{% if p.text != "" %}{{ p.text | strip_newlines | truncate: 90 }}{% else %}Fotka z příspěvku {{ p.date }}{% endif %}{%- endcapture -%}
+<article class="post post--{{ p.kind }}" data-i="{{ include.i }}" data-url="{{ p.url }}" data-date="{{ p.date }}" data-iso="{{ p.iso }}" data-kind="{{ p.kind }}" data-total="{{ p.total }}" data-more="{{ p.more }}" data-photos="{{ p.photos | jsonify | escape }}">
+  {%- if p.cover %}
+  <a class="post__media" href="{{ p.url }}" rel="noopener" target="_blank" data-open>
+    <img src="{{ p.cover.src | relative_url }}" width="{{ p.cover.w }}" height="{{ p.cover.h }}" alt="{{ alt | escape }}" loading="{% if include.i < 4 %}eager{% else %}lazy{% endif %}" decoding="async">
+    {%- if p.kind == "album" and n > 1 %}
+    <span class="post__badge">{{ n }}{% if p.more %}+{% endif %} {{ noun }}</span>
+    {%- elsif p.kind == "video" %}
+    <span class="post__play" aria-hidden="true"><svg class="ico"><use href="#i-play"/></svg></span>
+    <span class="post__badge">Video</span>
+    {%- elsif p.kind == "link" and p.link %}
+    <span class="post__badge">{{ p.link.host }}</span>
+    {%- endif %}
+  </a>
+  {%- else %}
+  <a class="post__media post__quote" href="{{ p.url }}" rel="noopener" target="_blank" data-open>
+    <svg viewBox="0 0 84 52" aria-hidden="true"><use href="#st{{ flat[fi] }}" width="84" height="52"/></svg>
+    <span>{{ p.text | escape | truncate: 160 }}</span>
+  </a>
+  {%- endif %}
+  <div class="post__body">
+    <time datetime="{{ p.iso }}">{{ p.date }}</time>
+    {%- if p.kind == "link" and p.link %}
+    <p class="post__link"><a href="{{ p.link.url }}" rel="noopener" target="_blank">{{ p.link.title | default: p.link.host }}</a></p>
+    {%- endif %}
+    {%- if p.cover and p.text != "" %}
+    <div class="post__text">{{ p.html }}</div>
+    {%- endif %}
+    <template class="post__full">{{ p.html }}</template>
+  </div>
+</article>

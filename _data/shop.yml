@@ -1,0 +1,37 @@
+# Shop facts used across the page, the opening-status script and structured data.
+name: Knihkupka
+long_name: Knihkupectví v Novém Strašecí
+excerpt: Malé knihkupectví v malém městě, ale něco se do něj vejde.
+
+street: Komenského nám. 105
+postal_code: "271 01"
+city: Nové Strašecí
+map_embed: https://frame.mapy.cz/s/fosavuluzu
+map_link: https://mapy.cz/s/fosavuluzu
+
+phone: "+420607928760"
+phone_shown: 607 928 760
+whatsapp: https://wa.me/420607928760
+email: knihkupka@knihkupka.cz
+facebook: https://www.facebook.com/knihkupka
+
+# Opening hours; days are ISO weekday numbers (1 = Monday). Used by the table,
+# the "open now" line and schema.org data.
+hours:
+  - label: Po – Pá
+    days: [1, 2, 3, 4, 5]
+    open: "8:30"
+    close: "17:00"
+  - label: So
+    days: [6]
+    open: "9:00"
+    close: "11:00"
+  - label: Ne
+    days: [7]
+    closed: true
+
+operator:
+  name: Dita Albrechtová
+  ico: "21282030"
+  address: nám. 1. máje 57, 270 62 Rynholec
+  note: Podnikatelka zapsaná v živnostenském rejstříku. Úřad příslušný podle §71 odst. 2 živnostenského zákona&nbsp;– Městský úřad Rakovník.

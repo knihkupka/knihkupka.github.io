@@ -3,7 +3,6 @@ permalink: /privacy-policy/
 title: "Zásady ochrany osobních údajů"
 ---
 
-## Zásady ochrany osobních údajů
 1. Úvod  
 Vaše soukromí je pro nás velmi důležité. Tato politika ochrany osobních údajů vysvětluje, jaké údaje shromažďujeme a jak je používáme.
 
@@ -25,4 +24,4 @@ Vaše osobní údaje nesdílíme s třetími stranami, s výjimkou případů, k
 Máte právo na přístup k vašim osobním údajům, jejich opravu nebo vymazání. Můžete také požadovat omezení jejich zpracování nebo vznést námitku proti jejich zpracování.
 
 7. Kontakt  
-Pokud máte jakékoliv otázky nebo obavy ohledně našich zásad ochrany osobních údajů, kontaktujte nás na adrese: [vaše e-mailová adresa]
+Pokud máte jakékoliv otázky nebo obavy ohledně našich zásad ochrany osobních údajů, kontaktujte nás na adrese: [knihkupka@knihkupka.cz](mailto:knihkupka@knihkupka.cz).

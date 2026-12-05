@@ -1,36 +1,173 @@
 ---
-layout: splash
-author_profile: false
-title: ""
-description: "Máme hodně knih pro děti, nějakou tu beletrii i trochu toho odborného, také deskové hry a audioknihy."
-excerpt: "Malé knihkupectví v malém městě, ale něco se do něj vejde."
-header:
-  overlay_image: /assets/images/background-home.jpg
-  overlay_filter: 0.5
+layout: default
+title: Knihkupectví v Novém Strašecí
+description: "Malé knihkupectví v malém městě, ale něco se do něj vejde. Knihy pro děti, beletrie, odborné knihy, deskové hry a audioknihy na Komenského náměstí v Novém Strašecí."
+image: /assets/images/og.png
+schema: true
+body_class: home
 ---
+{%- assign shop = site.data.shop -%}
+{%- assign fb = site.data.facebook -%}
 
-<section class="homepage-section homepage-section--facebook">
-  <div class="facebook-embed-wrapper">
-    <iframe
-      title="Facebook stránka Knihkupka"
-      data-src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fknihkupka&tabs=timeline&width=500&height=720&small_header=true&adapt_container_width=true&hide_cover=true&show_facepile=false&appId"
-      style="border:none;overflow:hidden"
-      scrolling="no"
-      frameborder="0"
-      allowfullscreen="true"      
-      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
-    </iframe>
+<section class="hero" id="uvod" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div class="hero__pic">
+      {% include cover.svg %}
+    </div>
+    <div class="hero__text">
+      <h1 id="hero-title">Knihkupectví v&nbsp;Novém Strašecí</h1>
+      <p class="hero__lead">Knihy pro děti i&nbsp;dospělé, deskové hry a&nbsp;audioknihy. Najdete nás přímo na Komenského náměstí.</p>
+      <p class="status" id="status" data-hours="{{ shop.hours | jsonify | escape }}" hidden>
+        <span class="status__dot" aria-hidden="true"></span><span class="status__text"></span>
+      </p>
+      <p class="hero__addr">
+        <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+        <a href="#navsteva">{{ shop.street }}, {{ shop.city }}</a>
+      </p>
+      <p class="hero__cta">
+        <a class="btn" href="#novinky">Co je nového</a>
+        <a class="btn btn--line" href="#navsteva">Otevírací doba a mapa</a>
+      </p>
+      <p class="hero__chat">
+        <span>Napište nám</span>
+        <a class="btn btn--line btn--sm" href="{{ shop.whatsapp }}" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
+      </p>
+    </div>
   </div>
-
-  <script>                                                  
-    var _fb = document.querySelector('.facebook-embed-wrapper iframe[data-src]');                                                                                                                                   
-    if (_fb) {                                              
-      var _w = Math.min(500, Math.max(180, document.documentElement.clientWidth));
-      _fb.src = _fb.dataset.src.replace(/width=\d+/, 'width=' + _w);
-      _fb.style.width = _w + 'px';
-    }
-  </script>
-
-
 </section>
 
+<section class="band band--paper" id="novinky" aria-labelledby="novinky-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="novinky-title">Novinky</h2>
+      <span class="tab">z našeho Facebooku</span>
+      <a class="follow" href="{{ shop.facebook }}" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#i-fb"/></svg>
+        <span>Sledujte nás{% if fb.page.followers %} <small>· {{ fb.page.followers }} sledujících</small>{% endif %}</span>
+      </a>
+    </div>
+    {%- if fb.posts and fb.posts.size > 0 %}
+    <p class="sec-lead">Co přibylo do regálů, fotíme skoro každý den.</p>
+    <div class="feed">
+      {%- for post in fb.posts %}
+      {% include post.html post=post i=forloop.index0 %}
+      {%- endfor %}
+    </div>
+    <p class="feed__more">
+      <a class="btn btn--line" href="{{ shop.facebook }}" rel="noopener">Starší příspěvky na Facebooku <svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></a>
+    </p>
+    {%- else %}
+    <div class="feed-empty">
+      <svg class="feed-empty__pic" viewBox="0 0 84 52" aria-hidden="true"><use href="#st0" width="84" height="52"/></svg>
+      <p>Novinky z regálů ukazujeme skoro každý den na Facebooku.</p>
+      <a class="btn" href="{{ shop.facebook }}" rel="noopener">Otevřít Facebook Knihkupky</a>
+    </div>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="band" id="o-nas" aria-labelledby="onas-title">
+  {%- assign ph = site.data.photos -%}
+  {%- capture gallery -%}[
+    {%- for row in ph.rows %}{% for n in row %}{% assign p = ph.items[n] %}{"src":{{ '/assets/images/shop/' | append: n | append: '.webp' | relative_url | jsonify }},"w":{{ p.w }},"h":{{ p.h }},"alt":{{ p.alt | jsonify }}},{% endfor %}{% endfor -%}
+    {%- for n in ph.front %}{% assign p = ph.items[n] %}{"src":{{ '/assets/images/shop/' | append: n | append: '.webp' | relative_url | jsonify }},"w":{{ p.w }},"h":{{ p.h }},"alt":{{ p.alt | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor -%}
+  ]{%- endcapture %}
+  <div class="wrap" data-gallery data-photos="{{ gallery | strip_newlines | escape }}">
+    <div class="about">
+    <div class="about__text">
+      <div class="sec-head">
+        <h2 id="onas-title">O nás</h2>
+        <span class="tab">co u nás najdete</span>
+      </div>
+      <p class="about__big">Máme hodně knih pro děti, nějakou tu beletrii i&nbsp;trochu toho odborného, také deskové hry a&nbsp;audioknihy.</p>
+      <p>Pokud to půjde, objednáme na přání. <a href="mailto:{{ shop.email }}">Napište nám</a>, o&nbsp;co máte zájem. Zabalíme dárkově.</p>
+      <ul class="assort">
+        <li><svg viewBox="0 0 65 83" aria-hidden="true"><use href="#st2" width="65" height="83"/></svg>Knihy pro děti</li>
+        <li><svg viewBox="0 0 49 79" aria-hidden="true"><use href="#st3" width="49" height="79"/></svg>Beletrie</li>
+        <li><svg viewBox="0 0 84 52" aria-hidden="true"><use href="#st0" width="84" height="52"/></svg>Odborné knihy</li>
+        <li><svg viewBox="0 0 122 55" aria-hidden="true"><use href="#st4" width="122" height="55"/></svg>Deskové hry</li>
+        <li><svg viewBox="0 0 50 74" aria-hidden="true"><use href="#st5" width="50" height="74"/></svg>Audioknihy</li>
+        <li class="a"><svg viewBox="0 0 50 74" aria-hidden="true"><use href="#st6" width="50" height="74"/></svg>Dárkové poukázky</li>
+      </ul>
+      <p class="about__ask">Máte co číst?</p>
+    </div>
+      <div class="mosaic">
+        {%- assign at = 0 %}
+        {%- for row in ph.rows %}
+        {%- capture cols %}{% for n in row %}{% assign p = ph.items[n] %}{{ p.w | times: 1.0 | divided_by: p.h | round: 4 }}fr {% endfor %}{% endcapture %}
+        <div class="mosaic__row" style="--cols: {{ cols | strip }}">
+          {%- for n in row %}
+          {% include shot.html name=n at=at sizes="(min-width: 940px) 22vw, 40vw" %}
+          {%- assign at = at | plus: 1 %}
+          {%- endfor %}
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+    {%- capture fcols %}{% for n in ph.front %}{% assign p = ph.items[n] %}{{ p.w | times: 1.0 | divided_by: p.h | round: 4 }}fr {% endfor %}{% endcapture %}
+    <div class="front" style="--cols: {{ fcols | strip }}">
+      {%- for n in ph.front %}
+      {% include shot.html name=n at=at sizes="(min-width: 700px) 45vw, 100vw" %}
+      {%- assign at = at | plus: 1 %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band band--ink" id="navsteva" aria-labelledby="navsteva-title">
+  <div class="wrap visit">
+    <div class="visit__info">
+      <div class="sec-head">
+        <h2 id="navsteva-title">Návštěva</h2>
+        <span class="tab">otevírací doba a mapa</span>
+      </div>
+      <table class="hours">
+        <caption class="vh">Otevírací doba</caption>
+        <tbody>
+          {%- for h in shop.hours %}
+          <tr data-days="{{ h.days | join: ',' }}">
+            <th scope="row">{{ h.label }}</th>
+            <td>{% if h.closed %}zavřeno{% else %}{{ h.open }} – {{ h.close }}{% endif %}</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+      <p class="visit__note">Změny otevírací doby, třeba o&nbsp;svátcích, hlásíme na Facebooku.</p>
+      <div class="visit__cols">
+        <address>
+          <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+          <span>{{ shop.street }}<br>{{ shop.postal_code }} {{ shop.city }}<br><a href="{{ shop.map_link }}" rel="noopener">Naplánovat cestu</a></span>
+        </address>
+        <ul class="contacts">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:{{ shop.phone }}">{{ shop.phone_shown }}</a></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><a href="{{ shop.whatsapp }}" rel="noopener">WhatsApp</a></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:{{ shop.email }}">{{ shop.email }}</a></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-fb"/></svg><a href="{{ shop.facebook }}" rel="noopener">facebook.com/knihkupka</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="visit__map">
+      <iframe title="Mapa: {{ shop.street }}, {{ shop.city }}" src="{{ shop.map_embed }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  </div>
+</section>
+
+<dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer__in">
+    <div class="viewer__stage">
+      <img class="viewer__img" alt="">
+      <a class="viewer__play" href="#" target="_blank" rel="noopener" aria-label="Přehrát video na Facebooku" hidden><span class="post__play" aria-hidden="true"><svg class="ico"><use href="#i-play"/></svg></span></a>
+      <button class="viewer__nav viewer__nav--prev" type="button" aria-label="Předchozí fotka"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="viewer__nav viewer__nav--next" type="button" aria-label="Další fotka"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="viewer__count" aria-live="polite"></p>
+    </div>
+    <div class="viewer__side">
+      <h2 class="vh" id="viewer-title">Příspěvek</h2>
+      <time class="viewer__date"></time>
+      <div class="viewer__text"></div>
+      <p class="viewer__extra"></p>
+      <a class="btn viewer__fb" href="#" rel="noopener" target="_blank">Otevřít na Facebooku <svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></a>
+    </div>
+    <button class="viewer__close" type="button" aria-label="Zavřít"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+</dialog>
