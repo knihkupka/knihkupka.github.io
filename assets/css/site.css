@@ -292,6 +292,17 @@ small { font-size: inherit; }
   body:not(.home) .bar__contact { margin-left: auto; }
   .follow { margin-left: 0; }
   .hero__chat span { flex-basis: 100%; }
+  .hero { padding-block: 0 40px; }
+  .hero__grid { gap: 0; }
+  .cover { max-width: 300px; }
+  .hero__text { display: flex; flex-direction: column; align-items: flex-start; }
+  .hero__text h1 { font-size: 36px; }
+  .hero__lead { font-size: 17px; margin: 12px 0 16px; }
+  .hero__addr { margin-bottom: 18px; }
+  .hero__chat { order: 1; margin: 0 0 18px; gap: 8px 6px; }
+  .hero__chat .btn--sm { padding: 0 10px; font-size: 15px; gap: 6px; }
+  .hero__cta { order: 2; }
+  .hero__cta .btn { min-height: 46px; padding: 0 16px; font-size: 16px; }
   .post__text { font-size: 16px; -webkit-line-clamp: 3; }
   .post__badge { font-size: 13px; }
   .post__play .ico { width: 48px; height: 48px; padding: 15px 13px 15px 17px; }

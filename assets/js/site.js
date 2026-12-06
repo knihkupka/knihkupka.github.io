@@ -85,7 +85,7 @@
     }
     const heroContact = $(".hero__chat");
     if (heroContact) {
-      const contactObserver = new IntersectionObserver(([e]) => bar.classList.toggle("show-contacts", !e.isIntersecting && e.boundingClientRect.top < innerHeight), { rootMargin: "-72px 0px 0px 0px" });
+      const contactObserver = new IntersectionObserver(([e]) => bar.classList.toggle("show-contacts", !e.isIntersecting), { rootMargin: "-72px 0px 0px 0px" });
       contactObserver.observe(heroContact);
     } else {
       bar.classList.add("show-contacts");
