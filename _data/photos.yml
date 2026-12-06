@@ -1,10 +1,10 @@
 # Shop photos in the "O nás" section, in viewer order.
 # Files: assets/images/shop/NAME.webp (w x h) and NAME-sm.webp (sw px wide).
-# Interior rows are shown at equal height; each photo keeps its proportions.
+# One gallery: each row is shown at equal height and every photo keeps its proportions
+# (on phones the photos form a 3 x 3 grid of squares).
 rows:
-  - [koutek, beletrie, hry]
-  - [detske, detektivky, regaly]
-front: [ulice, vyloha-napis, vyloha]
+  - [ulice, vyloha-napis, koutek, beletrie, hry]
+  - [detske, detektivky, vyloha, regaly]
 items:
   koutek: { w: 1200, h: 1600, sw: 600, alt: "Koutek s lavicí, polštáři a regály knih" }
   beletrie: { w: 1600, h: 1200, sw: 800, alt: "Regály s knihami a stoly s novinkami" }

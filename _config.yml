@@ -31,6 +31,11 @@ defaults:
     values:
       layout: page
 
+author:
+  type: Organization
+  name: Knihkupka
+  url: https://knihkupka.cz
+
 social:
   name: Knihkupka
   links:

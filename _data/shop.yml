@@ -8,6 +8,8 @@ postal_code: "271 01"
 city: Nové Strašecí
 map_embed: https://frame.mapy.cz/s/fosavuluzu
 map_link: https://mapy.cz/s/fosavuluzu
+# Coordinates of the address the map link points to (mapy.cz/s/fosavuluzu).
+geo: { lat: 50.1539067, lng: 13.8998822 }
 
 phone: "+420607928760"
 phone_shown: 607 928 760

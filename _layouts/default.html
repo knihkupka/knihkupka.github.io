@@ -15,6 +15,8 @@
   <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/images/favicon-16x16.png' | relative_url }}">
   <link rel="mask-icon" href="{{ '/assets/images/safari-pinned-tab.svg' | relative_url }}" color="#240f0a">
   <link rel="manifest" href="{{ '/assets/images/site.webmanifest' | relative_url }}">
+  <meta name="msapplication-config" content="{{ '/assets/images/browserconfig.xml' | relative_url }}">
+  <link rel="preconnect" href="https://consent.cookiebot.com">
   <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="cd0b8b80-f1f1-48ee-8066-973e0a406b88" async></script>
   {%- if site.analytics.google.tracking_id %}
   <script type="text/plain" data-cookieconsent="statistics" async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.google.tracking_id }}"></script>
@@ -30,11 +32,21 @@
   {
     "@context": "https://schema.org",
     "@type": "BookStore",
+    "@id": {{ '/#knihkupectvi' | absolute_url | jsonify }},
     "name": {{ shop.long_name | jsonify }},
     "alternateName": {{ shop.name | jsonify }},
+    "description": {{ page.description | jsonify }},
     "url": {{ site.url | jsonify }},
     "logo": {{ '/assets/images/logo-primary.svg' | absolute_url | jsonify }},
-    "image": {{ '/assets/images/og.png' | absolute_url | jsonify }},
+    "image": [
+      {{ '/assets/images/shop/ulice.webp' | absolute_url | jsonify }},
+      {{ '/assets/images/shop/vyloha-napis.webp' | absolute_url | jsonify }},
+      {{ '/assets/images/shop/koutek.webp' | absolute_url | jsonify }},
+      {{ '/assets/images/og.png' | absolute_url | jsonify }}
+    ],
+    "hasMap": {{ shop.map_link | jsonify }},
+    "geo": { "@type": "GeoCoordinates", "latitude": {{ shop.geo.lat }}, "longitude": {{ shop.geo.lng }} },
+    "currenciesAccepted": "CZK",
     "telephone": {{ shop.phone | jsonify }},
     "email": {{ shop.email | jsonify }},
     "address": {
@@ -93,7 +105,6 @@
       </div>
       <ul class="foot__links">
         <li><a href="{{ '/privacy-policy/' | relative_url }}">Zásady ochrany osobních údajů</a></li>
-        <li><a href="#" data-cookie-settings>Nastavení cookies</a></li>
         <li><a href="{{ shop.facebook }}" rel="noopener">Facebook</a></li>
       </ul>
     </div>
