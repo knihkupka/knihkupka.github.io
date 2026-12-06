@@ -93,6 +93,29 @@
     ["novinky", "o-nas", "navsteva"].forEach((id) => { const el = document.getElementById(id); if (el) sectionObserver.observe(el); });
   }
 
+  /* ---------- map from Mapy.cz: only after a click, or with Cookiebot marketing consent ---------- */
+  const mapBox = $("[data-map]");
+  const loadMap = () => {
+    if (!mapBox || $("iframe", mapBox)) return;
+    const f = document.createElement("iframe");
+    f.title = mapBox.dataset.mapTitle;
+    f.src = mapBox.dataset.map;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    $(".map-gate", mapBox)?.remove();
+    mapBox.append(f);
+  };
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-map-load]")) loadMap(); });
+
+  /* ---------- Cookiebot: settings link only when the banner works; map with marketing consent ---------- */
+  const cookiebotReady = () => {
+    $("[data-cookie-li]")?.removeAttribute("hidden");
+    if (window.Cookiebot?.consent?.marketing) loadMap();
+  };
+  ["CookiebotOnDialogInit", "CookiebotOnLoad", "CookiebotOnConsentReady", "CookiebotOnAccept"].forEach((ev) => addEventListener(ev, cookiebotReady));
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-cookie-settings]")) window.Cookiebot?.renew?.();
+  });
+
   /* ---------- viewer: one photo at a time, the frame takes the photo's own proportions ---------- */
   const dlg = $("#viewer");
   if (dlg && typeof dlg.showModal === "function") {
