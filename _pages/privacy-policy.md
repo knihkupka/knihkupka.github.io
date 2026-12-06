@@ -29,9 +29,3 @@ Souhlas s cookies můžete kdykoli změnit nebo odvolat odkazem „Nastavení co
 ## Aplikace na Facebooku
 
 Web používá naši aplikaci „Knihkupectví Knihkupka“ na platformě Meta jen k tomu, aby načetl příspěvky z naší vlastní facebookové stránky. Aplikace nikoho nepřihlašuje a nezískává ani neukládá údaje o uživatelích Facebooku nebo návštěvnících webu, takže ani žádné takové údaje nejsou k vymazání. S dotazem se můžete kdykoli obrátit na [knihkupka@knihkupka.cz](mailto:knihkupka@knihkupka.cz).
-
-## Vaše práva
-
-Máte právo na přístup ke svým údajům, na jejich opravu nebo výmaz, na omezení zpracování a na přenositelnost údajů a můžete vznést námitku. Souhlas, který jste dali, můžete kdykoli odvolat. Stačí napsat na [knihkupka@knihkupka.cz](mailto:knihkupka@knihkupka.cz).
-
-Pokud máte za to, že s vašimi údaji nezacházíme správně, můžete podat stížnost u Úřadu pro ochranu osobních údajů, Pplk. Sochora 27, 170 00 Praha 7, [uoou.gov.cz](https://uoou.gov.cz).
