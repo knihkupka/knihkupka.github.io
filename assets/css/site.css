@@ -5,7 +5,7 @@
    COLOUR  Smetanová #f7f1eb ground, Lékořicová #240F0A ink, Teplá žlutá #E3A856 accent,
            Béžová #E6CCAF tabs and rules; white paper band for the feed; licorice band for the visit
    TYPE    Literata (logo face) for headings + Barlow Light for text, both from the brandbook
-   LAYOUT  laptop: cover left, shop name + open-now + actions right; feed 4 x 3; about text | mosaic;
+   LAYOUT  laptop: cover left, shop name + open-now + actions right; feed 4 x 3; about text | assortment, one photo gallery;
            visit hours | map. Phone: cover, text, feed 2 columns, everything stacked */
 
 @font-face { font-family: "Literata"; font-style: normal; font-weight: 300 700; font-display: swap;
@@ -153,16 +153,15 @@ small { font-size: inherit; }
 .feed-empty p { font: 400 24px/1.3 var(--serif); margin: 0; }
 
 /* ---------- about ---------- */
-.about { display: grid; gap: clamp(36px, 5vw, 80px); align-items: center; }
+.about { display: grid; gap: 8px clamp(36px, 5vw, 80px); align-items: start; }
 .about__big { font: 400 clamp(24px, 2.3vw, 31px)/1.3 var(--serif); letter-spacing: -.015em; margin-bottom: 20px; }
-.assort { list-style: none; padding: 0; margin: 32px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+.assort { list-style: none; padding: 0; margin: 8px 0 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
 .assort li { display: flex; align-items: center; gap: 14px; font-weight: 400; }
 .assort svg { width: 46px; height: 38px; flex: none; color: var(--ink); }
 .assort li.a svg { color: var(--gold); }
 .about__ask { font: 400 clamp(30px, 3vw, 42px)/1.1 var(--serif); letter-spacing: -.02em; margin: 0; }
-.mosaic { display: grid; gap: 10px; }
-.mosaic__row, .front { display: grid; gap: 10px; grid-template-columns: var(--cols); }
-.front { margin-top: clamp(28px, 4vw, 56px); }
+.gallery { display: grid; gap: 10px; margin-top: clamp(40px, 5vw, 64px); }
+.gallery__row { display: grid; gap: 10px; grid-template-columns: var(--cols); }
 .shot { display: block; aspect-ratio: var(--r); padding: 0; border: 0; background: var(--beige); overflow: hidden; cursor: zoom-in; }
 .shot img { width: 100%; height: 100%; object-fit: cover; transition: scale .6s cubic-bezier(.2, .7, .2, 1); }
 .shot:hover img { scale: 1.035; }
@@ -231,6 +230,11 @@ small { font-size: inherit; }
 .viewer.is-text .viewer__text { font: 400 24px/1.35 var(--serif); }
 .viewer.is-photos .viewer__side { display: none; }
 
+@media (max-width: 759px) {
+  .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .gallery__row { display: contents; }
+  .gallery .shot { aspect-ratio: 1; }
+}
 @media (max-width: 859px) {
   .cover { max-width: 440px; }
   .viewer__side { max-height: 40dvh; }
@@ -249,7 +253,7 @@ small { font-size: inherit; }
   .viewer.is-text .viewer__side { height: auto; }
 }
 @media (min-width: 940px) {
-  .about { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .about { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .visit { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .visit__map { min-height: 100%; }
 }
@@ -267,9 +271,6 @@ small { font-size: inherit; }
   .bar__tel span { display: none; }
   .follow { margin-left: 0; }
   .hero__chat span { flex-basis: 100%; }
-  .mosaic, .mosaic__row, .front { gap: 6px; }
-  .front { grid-template-columns: .97fr 1.33fr; }
-  .front .shot:nth-child(3) { grid-column: 1 / -1; }
   .post__text { font-size: 16px; -webkit-line-clamp: 3; }
   .post__badge { font-size: 13px; }
   .post__play .ico { width: 48px; height: 48px; padding: 15px 13px 15px 17px; }

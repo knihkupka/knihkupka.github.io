@@ -93,13 +93,6 @@
     ["novinky", "o-nas", "navsteva"].forEach((id) => { const el = document.getElementById(id); if (el) sectionObserver.observe(el); });
   }
 
-  /* ---------- cookie settings ---------- */
-  document.addEventListener("click", (e) => {
-    if (!e.target.closest("[data-cookie-settings]")) return;
-    e.preventDefault();
-    window.Cookiebot?.renew?.();
-  });
-
   /* ---------- viewer: one photo at a time, the frame takes the photo's own proportions ---------- */
   const dlg = $("#viewer");
   if (dlg && typeof dlg.showModal === "function") {
