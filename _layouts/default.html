@@ -4,6 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Cookiebot must stay the first script: with data-blockingmode="auto" it blocks cookie-setting content until consent. -->
+  <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="7977d96e-4251-4c36-b67f-033e45cacaa4" data-blockingmode="auto" data-culture="CS" type="text/javascript"></script>
   {% if page.robots %}<meta name="robots" content="{{ page.robots }}">{% endif %}
   {% seo %}
   <meta name="theme-color" content="#f7f1eb">
@@ -16,8 +18,6 @@
   <link rel="mask-icon" href="{{ '/assets/images/safari-pinned-tab.svg' | relative_url }}" color="#240f0a">
   <link rel="manifest" href="{{ '/assets/images/site.webmanifest' | relative_url }}">
   <meta name="msapplication-config" content="{{ '/assets/images/browserconfig.xml' | relative_url }}">
-  <link rel="preconnect" href="https://consent.cookiebot.com">
-  <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="cd0b8b80-f1f1-48ee-8066-973e0a406b88" async></script>
   {%- if site.analytics.google.tracking_id %}
   <script type="text/plain" data-cookieconsent="statistics" async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.google.tracking_id }}"></script>
   <script type="text/plain" data-cookieconsent="statistics">
@@ -82,9 +82,11 @@
         <a href="{{ '/' | relative_url }}#o-nas">O nás</a>
         <a href="{{ '/' | relative_url }}#navsteva">Návštěva</a>
       </nav>
-      <a class="bar__tel" href="tel:{{ shop.phone }}" aria-label="Zavolat {{ shop.phone_shown }}">
-        <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>{{ shop.phone_shown }}</span>
-      </a>
+      <div class="bar__contact">
+        <a class="bar__c" href="tel:{{ shop.phone }}" aria-label="Zavolat {{ shop.phone_shown }}"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>{{ shop.phone_shown }}</span></a>
+        <a class="bar__c bar__c--short" href="{{ shop.whatsapp }}" rel="noopener" aria-label="Napsat na WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
+        <a class="bar__c bar__c--short" href="mailto:{{ shop.email }}" aria-label="Napsat e-mail na {{ shop.email }}" title="{{ shop.email }}"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>E-mail</span></a>
+      </div>
     </div>
   </header>
 

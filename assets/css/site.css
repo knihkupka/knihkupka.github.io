@@ -80,8 +80,10 @@ small { font-size: inherit; }
 .bar__nav { display: flex; gap: clamp(16px, 2.6vw, 36px); margin-left: auto; font-size: 17px; font-weight: 400; }
 .bar__nav a { text-decoration: none; padding: 10px 0; border-bottom: 1.5px solid transparent; transition: border-color .2s; }
 .bar__nav a:hover, .bar__nav a[aria-current] { border-bottom-color: var(--gold); }
-.bar__tel { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1.5px solid var(--ink); border-radius: 3px; font-weight: 400; text-decoration: none; white-space: nowrap; transition: background-color .2s, color .2s; }
-.bar__tel:hover { background: var(--ink); color: var(--cream); }
+.bar__contact { display: flex; gap: 8px; flex: none; max-width: 560px; padding: 4px; margin: -4px; overflow: hidden; transition: max-width .4s cubic-bezier(.2, .7, .2, 1), margin .4s cubic-bezier(.2, .7, .2, 1), opacity .3s, visibility .3s; }
+.js .home .bar:not(.show-contacts) .bar__contact { max-width: 0; margin-left: calc(-4px - clamp(16px, 3vw, 40px)); opacity: 0; visibility: hidden; }
+.bar__c { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--ink); border-radius: 3px; font-weight: 400; text-decoration: none; white-space: nowrap; transition: background-color .2s, color .2s; }
+.bar__c:hover { background: var(--ink); color: var(--cream); }
 
 /* ---------- hero: the brandbook cover ---------- */
 .hero { padding-block: clamp(8px, 1.5vw, 24px) clamp(40px, 5vw, 72px); }
@@ -241,6 +243,10 @@ small { font-size: inherit; }
 .viewer.is-text .viewer__text { font: 400 24px/1.35 var(--serif); }
 .viewer.is-photos .viewer__side { display: none; }
 
+@media (max-width: 1099px) {
+  .bar__c--short { width: 44px; padding: 0; border-radius: 50%; }
+  .bar__c--short span { display: none; }
+}
 @media (max-width: 759px) {
   .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .gallery__row { display: contents; }
@@ -278,8 +284,12 @@ small { font-size: inherit; }
   body { font-size: 17px; }
   .bar__logo img { height: 46px; }
   .bar__nav { font-size: 16px; gap: 16px; }
-  .bar__tel { padding: 0; width: 42px; height: 42px; justify-content: center; border-radius: 50%; }
-  .bar__tel span { display: none; }
+  .bar__c { min-height: 40px; width: 40px; padding: 0; border-radius: 50%; }
+  .bar__c span { display: none; }
+  .bar__contact { gap: 6px; }
+  .home .bar__logo { display: none; }
+  body:not(.home) .bar__nav { display: none; }
+  body:not(.home) .bar__contact { margin-left: auto; }
   .follow { margin-left: 0; }
   .hero__chat span { flex-basis: 100%; }
   .post__text { font-size: 16px; -webkit-line-clamp: 3; }
@@ -310,3 +320,14 @@ small { font-size: inherit; }
 .doc h1 { font-size: clamp(36px, 4.4vw, 56px); margin-bottom: 28px; }
 .doc h2 { font-size: 28px; margin: 36px 0 12px; }
 .doc li { margin-bottom: 6px; }
+
+/* ---------- Cookiebot banner in brand colours (all three buttons equally prominent) ---------- */
+#CybotCookiebotDialog, #CybotCookiebotDialog * { font-family: var(--sans) !important; }
+#CybotCookiebotDialog { color: var(--ink) !important; background: var(--cream) !important; border-radius: 4px !important; }
+#CybotCookiebotDialog h2 { font-family: var(--serif) !important; font-weight: 400 !important; color: var(--ink) !important; }
+#CybotCookiebotDialog a { color: var(--ink) !important; }
+#CybotCookiebotDialog .CybotCookiebotDialogBodyButton { background: var(--ink) !important; border: 1.5px solid var(--ink) !important; color: var(--cream) !important; border-radius: 3px !important; font-weight: 400 !important; }
+#CybotCookiebotDialog .CybotCookiebotDialogBodyButton:hover { background: #45261d !important; }
+#CybotCookiebotDialog .CybotCookiebotDialogNavItemLink { color: var(--ink) !important; }
+#CybotCookiebotDialog .CybotCookiebotDialogNavItemLink.CybotCookiebotDialogActive { border-bottom-color: var(--gold) !important; }
+#CybotCookiebotDialog input:checked + .CybotCookiebotDialogBodyLevelButtonSlider { background-color: var(--ink) !important; }

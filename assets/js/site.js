@@ -83,6 +83,13 @@
     } else {
       bar.classList.add("show-logo");
     }
+    const heroContact = $(".hero__chat");
+    if (heroContact) {
+      const contactObserver = new IntersectionObserver(([e]) => bar.classList.toggle("show-contacts", !e.isIntersecting && e.boundingClientRect.top < innerHeight), { rootMargin: "-72px 0px 0px 0px" });
+      contactObserver.observe(heroContact);
+    } else {
+      bar.classList.add("show-contacts");
+    }
     const links = $$(".bar__nav a");
     const sectionObserver = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
