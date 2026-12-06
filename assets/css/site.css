@@ -157,11 +157,11 @@ small { font-size: inherit; }
 /* ---------- about ---------- */
 .about { display: grid; gap: 8px clamp(36px, 5vw, 80px); align-items: start; }
 .about__big { font: 400 clamp(24px, 2.3vw, 31px)/1.3 var(--serif); letter-spacing: -.015em; margin-bottom: 20px; }
-.assort { list-style: none; padding: 0; margin: 8px 0 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+.assort { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
 .assort li { display: flex; align-items: center; gap: 14px; font-weight: 400; }
 .assort svg { width: 46px; height: 38px; flex: none; color: var(--ink); }
 .assort li.a svg { color: var(--gold); }
-.about__ask { font: 400 clamp(30px, 3vw, 42px)/1.1 var(--serif); letter-spacing: -.02em; margin: 0; }
+.about__ask { font: 400 clamp(30px, 3vw, 42px)/1.1 var(--serif); letter-spacing: -.02em; margin: clamp(28px, 3vw, 40px) 0 0; }
 .gallery { display: grid; gap: 10px; margin-top: clamp(40px, 5vw, 64px); }
 .gallery__row { display: grid; gap: 10px; grid-template-columns: var(--cols); }
 .shot { display: block; aspect-ratio: var(--r); padding: 0; border: 0; background: var(--beige); overflow: hidden; cursor: zoom-in; }

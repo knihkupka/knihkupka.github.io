@@ -97,9 +97,9 @@ body_class: home
           <li><svg viewBox="0 0 50 74" aria-hidden="true"><use href="#st5" width="50" height="74"/></svg>Audioknihy</li>
           <li class="a"><svg viewBox="0 0 50 74" aria-hidden="true"><use href="#st6" width="50" height="74"/></svg>Dárkové poukázky</li>
         </ul>
-        <p class="about__ask">Máte co číst?</p>
       </div>
     </div>
+    <p class="about__ask">Máte co číst?</p>
     <div class="gallery" data-gallery data-photos="{{ gallery | strip_newlines | escape }}">
       {%- assign at = 0 %}
       {%- for row in ph.rows %}
