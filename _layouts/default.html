@@ -77,7 +77,7 @@
       <a class="bar__logo" href="{{ '/' | relative_url }}#uvod" aria-label="Knihkupka – na začátek stránky">
         <img src="{{ '/assets/images/logo-secondary.svg' | relative_url }}" alt="Knihkupka" width="94" height="62">
       </a>
-      <nav class="bar__nav" aria-label="Hlavní">
+      <nav class="bar__nav" id="hlavni-menu" aria-label="Hlavní">
         <a href="{{ '/' | relative_url }}#novinky">Novinky</a>
         <a href="{{ '/' | relative_url }}#o-nas">O nás</a>
         <a href="{{ '/' | relative_url }}#navsteva">Návštěva</a>
@@ -87,6 +87,9 @@
         <a class="bar__c bar__c--short" href="{{ shop.whatsapp }}" rel="noopener" aria-label="Napsat na WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
         <a class="bar__c bar__c--short" href="mailto:{{ shop.email }}" aria-label="Napsat e-mail na {{ shop.email }}" title="{{ shop.email }}"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>E-mail</span></a>
       </div>
+      <button class="bar__menu" type="button" aria-expanded="false" aria-controls="hlavni-menu" aria-label="Menu">
+        <svg class="ico ico--open" aria-hidden="true"><use href="#i-menu"/></svg><svg class="ico ico--close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
     </div>
   </header>
 
