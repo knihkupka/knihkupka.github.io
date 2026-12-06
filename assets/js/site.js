@@ -100,6 +100,17 @@
     ["novinky", "o-nas", "navsteva"].forEach((id) => { const el = document.getElementById(id); if (el) sectionObserver.observe(el); });
   }
 
+  /* ---------- phone menu ---------- */
+  const menuBtn = $(".bar__menu");
+  if (bar && menuBtn) {
+    const setMenu = (open) => { bar.classList.toggle("is-open", open); menuBtn.setAttribute("aria-expanded", String(open)); };
+    menuBtn.addEventListener("click", () => setMenu(!bar.classList.contains("is-open")));
+    $$(".bar__nav a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("click", (e) => { if (bar.classList.contains("is-open") && !e.target.closest(".bar")) setMenu(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bar.classList.contains("is-open")) { setMenu(false); menuBtn.focus(); } });
+    matchMedia("(min-width: 641px)").addEventListener("change", () => setMenu(false));
+  }
+
   /* ---------- map from Mapy.cz: only after a click, or with Cookiebot marketing consent ---------- */
   const mapBox = $("[data-map]");
   const loadMap = () => {
