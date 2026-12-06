@@ -207,8 +207,10 @@ small { font-size: inherit; }
 .foot a { text-decoration-color: color-mix(in srgb, var(--gold) 75%, transparent); }
 .linkbtn { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--gold) 75%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: .22em; cursor: pointer; }
 .linkbtn:hover { text-decoration-color: currentColor; }
-.shelf { display: flex; justify-content: center; align-items: flex-end; gap: clamp(14px, 3vw, 44px); overflow: hidden; padding: 8px var(--gut) 0; color: #e9ddd2; }
-.shelf svg { flex: none; }
+/* books keep the brandbook's 2-unit outline: at .62 they stay crisp on dense phone screens; wider screens (often 1x)
+   draw them at full size, so the outline is 2 whole pixels, and wrap away the books that do not fit whole */
+.shelf { --k: .62; display: flex; justify-content: center; align-items: flex-end; gap: clamp(14px, 3vw, 44px); overflow: hidden; padding: 8px var(--gut) 0; color: #e9ddd2; }
+.shelf svg { flex: none; width: calc(var(--w) * var(--k) * 1px); height: calc(var(--h) * var(--k) * 1px); }
 .shelf .a { color: var(--gold); }
 
 /* ---------- photo viewer: the frame follows each photo's proportions ---------- */
@@ -261,6 +263,8 @@ small { font-size: inherit; }
 /* ---------- wider screens ---------- */
 @media (min-width: 700px) {
   .feed { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 26px; }
+  /* one row of whole books: the tallest (83 px) sets the height, the rest wrap out of sight */
+  .shelf { --k: 1; flex-wrap: wrap; align-content: flex-start; height: 92px; gap: 40px 28px; }
 }
 @media (min-width: 860px) {
   .hero__grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
