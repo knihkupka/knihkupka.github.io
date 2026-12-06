@@ -33,7 +33,8 @@ body_class: home
         <a class="btn btn--line" href="#navsteva">Otevírací doba a mapa</a>
       </p>
       <p class="hero__chat">
-        <span>Napište nám</span>
+        <span>Ozvěte se:</span>
+        <a class="btn btn--line btn--sm" href="tel:{{ shop.phone }}"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>{{ shop.phone_shown }}</a>
         <a class="btn btn--line btn--sm" href="{{ shop.whatsapp }}" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
         <a class="btn btn--line btn--sm" href="mailto:{{ shop.email }}" title="{{ shop.email }}"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>E-mail</a>
       </p>
@@ -96,9 +97,9 @@ body_class: home
           <li><svg viewBox="0 0 50 74" aria-hidden="true"><use href="#st5" width="50" height="74"/></svg>Audioknihy</li>
           <li class="a"><svg viewBox="0 0 50 74" aria-hidden="true"><use href="#st6" width="50" height="74"/></svg>Dárkové poukázky</li>
         </ul>
-        <p class="about__ask">Máte co číst?</p>
       </div>
     </div>
+    <p class="about__ask">Máte co číst?</p>
     <div class="gallery" data-gallery data-photos="{{ gallery | strip_newlines | escape }}">
       {%- assign at = 0 %}
       {%- for row in ph.rows %}
@@ -146,8 +147,15 @@ body_class: home
         </ul>
       </div>
     </div>
-    <div class="visit__map">
-      <iframe title="Mapa: {{ shop.street }}, {{ shop.city }}" src="{{ shop.map_embed }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <div class="visit__map" data-map="{{ shop.map_embed }}" data-map-title="Mapa: {{ shop.street }}, {{ shop.city }}">
+      <div class="map-gate">
+        <img src="{{ '/assets/images/shop/ulice-sm.webp' | relative_url }}" srcset="{{ '/assets/images/shop/ulice-sm.webp' | relative_url }} 775w, {{ '/assets/images/shop/ulice.webp' | relative_url }} 1530w" sizes="(min-width: 940px) 55vw, 100vw" width="1530" height="1580" alt="Knihkupectví z chodníku na Komenského náměstí" loading="lazy" decoding="async">
+        <div class="map-gate__card">
+          <p class="map-gate__addr">{{ shop.street }}, {{ shop.city }}</p>
+          <button class="btn btn--light" type="button" data-map-load><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Zobrazit mapu</button>
+          <p class="map-gate__note">Mapa se načte z Mapy.cz (Seznam.cz), které ukládají vlastní cookies.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>

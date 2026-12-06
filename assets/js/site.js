@@ -83,6 +83,13 @@
     } else {
       bar.classList.add("show-logo");
     }
+    const heroContact = $(".hero__chat");
+    if (heroContact) {
+      const contactObserver = new IntersectionObserver(([e]) => bar.classList.toggle("show-contacts", !e.isIntersecting && e.boundingClientRect.top < innerHeight), { rootMargin: "-72px 0px 0px 0px" });
+      contactObserver.observe(heroContact);
+    } else {
+      bar.classList.add("show-contacts");
+    }
     const links = $$(".bar__nav a");
     const sectionObserver = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
@@ -92,6 +99,29 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     ["novinky", "o-nas", "navsteva"].forEach((id) => { const el = document.getElementById(id); if (el) sectionObserver.observe(el); });
   }
+
+  /* ---------- map from Mapy.cz: only after a click, or with Cookiebot marketing consent ---------- */
+  const mapBox = $("[data-map]");
+  const loadMap = () => {
+    if (!mapBox || $("iframe", mapBox)) return;
+    const f = document.createElement("iframe");
+    f.title = mapBox.dataset.mapTitle;
+    f.src = mapBox.dataset.map;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    $(".map-gate", mapBox)?.remove();
+    mapBox.append(f);
+  };
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-map-load]")) loadMap(); });
+
+  /* ---------- Cookiebot: settings link only when the banner works; map with marketing consent ---------- */
+  const cookiebotReady = () => {
+    $("[data-cookie-li]")?.removeAttribute("hidden");
+    if (window.Cookiebot?.consent?.marketing) loadMap();
+  };
+  ["CookiebotOnDialogInit", "CookiebotOnLoad", "CookiebotOnConsentReady", "CookiebotOnAccept"].forEach((ev) => addEventListener(ev, cookiebotReady));
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-cookie-settings]")) window.Cookiebot?.renew?.();
+  });
 
   /* ---------- viewer: one photo at a time, the frame takes the photo's own proportions ---------- */
   const dlg = $("#viewer");
