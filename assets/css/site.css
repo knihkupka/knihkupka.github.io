@@ -342,6 +342,27 @@ small { font-size: inherit; }
 .doc h1 { font-size: clamp(36px, 4.4vw, 56px); margin-bottom: 28px; }
 .doc h2 { font-size: 28px; margin: 36px 0 12px; }
 .doc li { margin-bottom: 6px; }
+.doc h3 { font-size: 22px; margin: 28px 0 8px; }
+.doc .lead { font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; color: var(--ink-2); }
+.doc .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0; }
+.doc .hours th, .doc .hours td { border-bottom-color: var(--beige); }
+.doc .hours caption { text-align: left; font-weight: 400; padding-bottom: 6px; }
+.doc .faq dt { font-family: var(--serif); font-size: 20px; margin-top: 22px; }
+.doc .faq dd { margin: 6px 0 0; }
+.doc .faq dd p { margin: 0; }
+.dist { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 12px 0 8px; }
+.dist th, .dist td { padding: 9px 0; border-bottom: 1px solid var(--beige); text-align: left; font-weight: 300; }
+.dist thead th { font-weight: 400; font-size: 15px; color: var(--ink-2); }
+.dist thead th + th { text-align: right; padding-left: 16px; }
+.dist td { text-align: right; white-space: nowrap; padding-left: 16px; }
+.doc .small { font-size: 15px; color: var(--ink-2); }
+
+/* Seasonal strip under the hero lead (see season in _data/shop.yml) */
+.season { margin: -10px 0 26px; }
+.season a { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 9px; background: var(--tab); font-weight: 400; text-decoration: none; }
+.season a:hover { background: var(--beige); }
+.hours--special { margin-top: 18px; }
+.hours--special caption { text-align: left; font-weight: 400; padding-bottom: 4px; font-size: 17px; }
 
 /* ---------- Cookiebot banner in brand colours (all three buttons equally prominent) ---------- */
 #CybotCookiebotDialog, #CybotCookiebotDialog * { font-family: var(--sans) !important; }

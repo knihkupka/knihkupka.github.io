@@ -24,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       facebook: ${{ steps.fb.outcome }}
+      urls: ${{ steps.urls.outputs.list }}
     steps:
       - uses: actions/checkout@v7
 
@@ -66,6 +67,10 @@ jobs:
           source: ./
           destination: ./_site
 
+      - name: List pages for IndexNow
+        id: urls
+        run: echo "list=$(grep -o '<loc>[^<]*' _site/sitemap.xml | sed 's/<loc>//' | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/upload-pages-artifact@v5
 
   deploy:
@@ -77,6 +82,22 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Tells Bing and Seznam.cz (IndexNow) which pages changed, so they recrawl them within
+  # days instead of weeks. Only on pushes and manual runs, not on the two-hourly refresh.
+  # The key is public by design: it is also served as /3c452419080476827445bcffdd45730a.txt.
+  indexnow:
+    needs: [build, deploy]
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - env:
+          URLS: ${{ needs.build.outputs.urls }}
+        run: |
+          jq -n --argjson urls "$URLS" '{host: "knihkupka.cz", key: "3c452419080476827445bcffdd45730a", keyLocation: "https://knihkupka.cz/3c452419080476827445bcffdd45730a.txt", urlList: $urls}' > body.json
+          cat body.json
+          curl -sS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data @body.json -w 'IndexNow HTTP %{http_code}\n'
 
   # Runs after the deploy so the site is always published; the failed run makes
   # GitHub e-mail the repo owner that the Facebook token needs attention.

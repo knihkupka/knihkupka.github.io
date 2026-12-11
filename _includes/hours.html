@@ -1,0 +1,13 @@
+{%- comment -%}Regular opening hours table for subpages; facts come from _data/shop.yml.{%- endcomment -%}
+{%- assign shop = site.data.shop -%}
+<table class="hours">
+  <caption>{{ include.caption | default: "Otevírací doba" }}</caption>
+  <tbody>
+    {%- for h in shop.hours %}
+    <tr>
+      <th scope="row">{% if include.lang == "en" %}{{ h.label_en }}{% else %}{{ h.label }}{% endif %}</th>
+      <td>{% if h.closed %}{{ include.closed | default: "zavřeno" }}{% else %}{{ h.open }} – {{ h.close }}{% endif %}</td>
+    </tr>
+    {%- endfor %}
+  </tbody>
+</table>

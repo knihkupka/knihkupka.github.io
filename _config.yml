@@ -30,6 +30,11 @@ defaults:
       path: "_pages"
     values:
       layout: page
+      image:
+        path: /assets/images/og.png
+        width: 1200
+        height: 630
+        alt: "Logo Knihkupky v kruhu z kupiček knih"
 
 author:
   type: Organization
@@ -40,6 +45,12 @@ social:
   name: Knihkupka
   links:
     - https://www.facebook.com/knihkupka
+
+# Search-engine ownership checks. Paste the codes from Google Search Console
+# (HTML tag method, content="…") and Seznam Webmaster (seznam-wmt), then push.
+webmaster_verifications:
+  google:
+seznam_verification:
 
 analytics:
   google:
