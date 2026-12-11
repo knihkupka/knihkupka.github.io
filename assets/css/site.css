@@ -357,6 +357,16 @@ small { font-size: inherit; }
 .dist td { text-align: right; white-space: nowrap; padding-left: 16px; }
 .doc .small { font-size: 15px; color: var(--ink-2); }
 
+/* Gift tips with picked Facebook posts (_includes/gift-tips.html) */
+.gift h3 { margin-top: 36px; }
+.tips { list-style: none; padding: 0; margin: 14px 0 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.5vw, 14px); }
+.tip { margin: 0 !important; }
+.tip a { display: flex; flex-direction: column; height: 100%; background: var(--paper); text-decoration: none; }
+.tip img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--tab); }
+.tip__text { padding: 8px 10px 2px; font-size: clamp(13px, 1.4vw, 16px); line-height: 1.35; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.tip time { margin-top: auto; padding: 4px 10px 8px; font-size: clamp(12px, 1.2vw, 14px); color: var(--ink-2); }
+.tip a:hover .tip__text { text-decoration: underline; text-decoration-color: var(--gold); }
+
 /* Seasonal strip under the hero lead (see season in _data/shop.yml) */
 .season { margin: -10px 0 26px; }
 .season a { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 9px; background: var(--tab); font-weight: 400; text-decoration: none; }

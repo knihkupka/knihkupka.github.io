@@ -19,13 +19,14 @@ whatsapp: https://wa.me/420607928760
 email: knihkupka@knihkupka.cz
 facebook: https://www.facebook.com/knihkupka
 
-# Google Business Profile: the share link for people, the entity ID (kgmid) for search engines.
-google: https://share.google/ol34LDSeG4XCHW8hH
+# Google Business Profile: permanent Maps link (by CID) for people, plus the entity ID (kgmid).
+google: https://maps.google.com/?cid=16944624318756035280
 
 # Other profiles of the same shop (schema.org sameAs).
 profiles:
   - https://www.facebook.com/knihkupka
   - https://www.firmy.cz/detail/13644821-knihkupectvi-knihkupka-nove-straseci.html
+  - https://maps.google.com/?cid=16944624318756035280
   - https://www.google.com/search?kgmid=/g/11vxnt6bzf
 
 # Where customers come from (schema.org areaServed).
@@ -53,13 +54,12 @@ assortment:
   - Audioknihy
   - Dárkové poukázky
   - Objednávka knih na přání
-  - Dárkové balení
 
 # Seasonal strip under the hero, linking to a landing page. It disappears by itself
 # after `until`: the site is rebuilt every two hours.
 season:
   until: "2026-12-24"
-  text: "Vánoce: tipy na dárky, dárkové poukázky a&nbsp;balení"
+  text: "Vánoce: tipy na dárky z&nbsp;knihkupectví a&nbsp;dárkové poukázky"
   link: /vanocni-darky/
 
 # Holiday opening hours, shown on the page and sent to Google and Seznam.

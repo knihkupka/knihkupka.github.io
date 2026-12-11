@@ -1,0 +1,160 @@
+[
+ {
+  "id": "nejmensi",
+  "title": "Pro nejmenší",
+  "text": "Leporela, obrázkové knížky a&nbsp;pohádky na dobrou noc. Knih pro děti máme v&nbsp;obchodě nejvíc, takže je z&nbsp;čeho vybírat.",
+  "keywords": [
+   "leporel",
+   "obrazkov",
+   "pohad",
+   "nejmensi",
+   "predskol",
+   "miminek",
+   "miminko",
+   "batol",
+   "dobrou noc",
+   "uspavan",
+   "omalov",
+   "rikank",
+   "prvni slov"
+  ]
+ },
+ {
+  "id": "skolaci",
+  "title": "Pro školáky",
+  "text": "Knížky pro první čtení, napínavé příběhy pro starší děti a&nbsp;naučné knihy o&nbsp;všem, co zrovna zajímá.",
+  "keywords": [
+   "prvni cteni",
+   "prvnack",
+   "skolak",
+   "skolni",
+   "encyklopedi",
+   "komiks",
+   "pro deti",
+   "detsk",
+   "dobrodruz",
+   "naucn",
+   "atlas",
+   "zvirat",
+   "dinosaur",
+   "vesmir"
+  ]
+ },
+ {
+  "id": "dospivajici",
+  "title": "Pro dospívající",
+  "text": "Fantasy, romantasy a&nbsp;série, které se čtou jedním dechem.",
+  "keywords": [
+   "fantasy",
+   "romantasy",
+   "young adult",
+   "ctvrte kridl",
+   "ctvrteho kridl",
+   "empyrean",
+   "dospivaj",
+   "teenag",
+   "manga",
+   "dystop",
+   "upir",
+   "sci-fi",
+   "scifi",
+   "kouzel",
+   "serie",
+   "pokracovani"
+  ]
+ },
+ {
+  "id": "pro-ni",
+  "title": "Pro maminku, babičku nebo kamarádku",
+  "text": "Romány, knihy o&nbsp;výchově a&nbsp;emocích nebo o&nbsp;osobním rozvoji, ale třeba i&nbsp;taroty a&nbsp;snáře.",
+  "keywords": [
+   "vychov",
+   "emoc",
+   "osobni rozvoj",
+   "duchovni",
+   "taro",
+   "snar",
+   "esoter",
+   "kuchar",
+   "recept",
+   "rodicovst",
+   "psycholog",
+   "vztah",
+   "zahrad",
+   "pleten",
+   "hacko",
+   "roman ",
+   "romanu",
+   "romany",
+   "romanem",
+   "lask"
+  ]
+ },
+ {
+  "id": "pro-nej",
+  "title": "Pro tatínka, dědu nebo kutila",
+  "text": "Detektivky a&nbsp;thrillery, něco odborného nebo originální dárek pro kutily.",
+  "keywords": [
+   "kutil",
+   "dilna",
+   "chlapsk",
+   "detektivk",
+   "thriller",
+   "krimi",
+   "histori",
+   "valk",
+   "valecn",
+   "motor",
+   "rybar",
+   "mysliv",
+   "remesl",
+   "naradi",
+   "odborn",
+   "technik",
+   "literatura faktu",
+   "pivo",
+   "sport",
+   "automobil"
+  ]
+ },
+ {
+  "id": "rodina",
+  "title": "Pro celou rodinu",
+  "text": "Deskové hry. Pod stromečkem je otevřete a&nbsp;ještě ten večer si je zahrajete.",
+  "keywords": [
+   "deskov",
+   "spolecensk",
+   "hra ",
+   "hry ",
+   "hru ",
+   "hrou ",
+   "karetn",
+   "kartick",
+   "puzzle",
+   "kvizov",
+   "rodin",
+   "hrac"
+  ]
+ },
+ {
+  "id": "drobnosti",
+  "title": "Drobnosti k&nbsp;dárku",
+  "text": "Pohlednice a&nbsp;další malé dárky, které se vejdou do každé obálky nebo punčochy.",
+  "keywords": [
+   "pohlednic",
+   "drobnost",
+   "maly darek",
+   "male dar",
+   "malych dar",
+   "mikulas",
+   "zalozk",
+   "kalendar",
+   "diar",
+   "prani",
+   "adventni",
+   "samolep",
+   "privese",
+   "blok"
+  ]
+ }
+]

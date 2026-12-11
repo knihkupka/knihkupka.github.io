@@ -21,7 +21,7 @@ alternates:
 
 ## What you'll find
 
-Lots of children's books, fiction, crime novels and some non-fiction, plus board games and audiobooks. Most of our books are in Czech, but picture books and board games make good gifts in any language. We sell gift vouchers, wrap presents and order titles we don't have in stock.
+Lots of children's books, fiction, crime novels and some non-fiction, plus board games and audiobooks. Most of our books are in Czech, but picture books and board games make good gifts in any language. We sell gift vouchers and order titles we don't have in stock.
 
 ## Getting here
 
