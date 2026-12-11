@@ -1,0 +1,24 @@
+{%- comment -%}Gift tips: categories from _data/gift_categories.json, each with the Facebook posts
+scripts/gift_tips.py picked for it (_data/facebook.json "tips"). Categories without posts show text only.{%- endcomment -%}
+{%- assign tips = site.data.facebook.tips -%}
+{%- for c in site.data.gift_categories %}
+<section class="gift" id="{{ c.id }}">
+  <h3>{{ c.title }}</h3>
+  <p>{{ c.text }}</p>
+  {%- assign posts = tips[c.id] %}
+  {%- if posts and posts.size > 0 %}
+  <ul class="tips">
+    {%- for p in posts %}
+    {%- capture alt -%}{% if p.text != "" %}{{ p.text | strip_newlines | truncate: 90 }}{% else %}Fotka z příspěvku {{ p.date }}{% endif %}{%- endcapture %}
+    <li class="tip">
+      <a href="{{ p.url }}" rel="noopener" target="_blank">
+        <img src="{{ p.cover.src | relative_url }}" width="{{ p.cover.w }}" height="{{ p.cover.h }}" alt="{{ alt | escape }}" loading="lazy" decoding="async">
+        {%- if p.text != "" %}<span class="tip__text">{{ p.text | strip_newlines | escape | truncate: 110 }}</span>{% endif %}
+        <time datetime="{{ p.iso }}">{{ p.date }}</time>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</section>
+{%- endfor %}

@@ -58,7 +58,7 @@ Ve větších městech kolem nás najdete hlavně pobočky knižních řetězců
 
 - **Hodně knih pro děti** a&nbsp;koutek s&nbsp;lavicí, kde si v&nbsp;nich můžete zalistovat.
 - **Beletrie, detektivky a&nbsp;něco odborného**, k&nbsp;tomu deskové hry a&nbsp;audioknihy.
-- **Dárkové poukázky a&nbsp;dárkové balení.** Tipy najdete na stránce [Vánoční dárky]({{ '/vanocni-darky/' | relative_url }}).
+- **Dárkové poukázky.** Tipy na dárky najdete na stránce [Vánoční dárky]({{ '/vanocni-darky/' | relative_url }}).
 - **Objednávky na přání.** Než vyrazíte, napište nám, jestli knihu, kterou hledáte, máme.
 
 ## Otevírací doba a&nbsp;adresa

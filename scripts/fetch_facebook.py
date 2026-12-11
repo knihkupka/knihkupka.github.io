@@ -3,7 +3,8 @@
 
 Writes `_data/facebook.json` (rendered by Jekyll in index.html) and downloads
 every image it references to `assets/fb/`, resized to WebP, because Facebook's
-CDN links expire after a few days.
+CDN links expire after a few days. It also picks older posts that fit the gift
+tips on /vanocni-darky/ (see scripts/gift_tips.py) and stores them under "tips".
 
 Token: env FB_PAGE_TOKEN, or the file written by scripts/facebook_token.py
 (~/.config/knihkupka/fb-page-token). Needs Pillow (pip install Pillow).
@@ -27,6 +28,8 @@ from zoneinfo import ZoneInfo
 
 from PIL import Image, ImageOps
 
+import gift_tips
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "_data" / "facebook.json"
 IMG_DIR = ROOT / "assets" / "fb"
@@ -37,6 +40,8 @@ PAGE_ID = os.environ.get("FB_PAGE_ID", "114349938298748")
 TOKEN_FILE = Path(os.environ.get("FB_PAGE_TOKEN_FILE", "~/.config/knihkupka/fb-page-token")).expanduser()
 
 POSTS_SHOWN = 12        # 4 x 3 on a laptop, 3 x 4 at 720px, 2 x 6 on a phone
+TIP_POOL = 100          # recent posts searched for gift tips
+PAGE_SIZE = 25
 PHOTOS_PER_POST = 12    # album photos kept for the in-page viewer
 CARD_WIDTH = 640        # grid card image (shown at ~300 css px)
 LARGE_EDGE = 1400       # viewer image, longest edge
@@ -134,7 +139,7 @@ def czech_date(dt: datetime) -> str:
     return f"{dt.day}. {MONTHS[dt.month - 1]} {dt.year}"
 
 
-def build_post(p: dict) -> dict | None:
+def build_post(p: dict, max_photos: int = PHOTOS_PER_POST) -> dict | None:
     text = (p.get("message") or "").strip()
     atts = (p.get("attachments") or {}).get("data") or []
     att = atts[0] if atts else {}
@@ -172,7 +177,7 @@ def build_post(p: dict) -> dict | None:
     created = datetime.strptime(p["created_time"], "%Y-%m-%dT%H:%M:%S%z").astimezone(TZ)
     pid = p["id"].split("_")[-1]
     photos, cover = [], None
-    for i, src in enumerate(sources[:PHOTOS_PER_POST]):
+    for i, src in enumerate(sources[:max_photos]):
         try:
             img = download(src["src"])
         except Exception as e:  # one broken image must not sink the build
@@ -198,11 +203,39 @@ def build_post(p: dict) -> dict | None:
     }
 
 
+def fetch_posts(token: str, count: int) -> list[dict]:
+    """The newest `count` posts, page by page."""
+    posts, after = [], None
+    while len(posts) < count:
+        params = {"fields": FIELDS, "limit": PAGE_SIZE}
+        if after:
+            params["after"] = after
+        res = graph(f"{PAGE_ID}/posts", token, **params)
+        posts += res.get("data", [])
+        after = ((res.get("paging") or {}).get("cursors") or {}).get("after")
+        if not res.get("data") or not after or "next" not in (res.get("paging") or {}):
+            break
+    return posts[:count]
+
+
+def tip_view(p: dict) -> dict:
+    """What gift_tips needs from a raw Graph post: its words and whether it has a picture."""
+    att = (((p.get("attachments") or {}).get("data")) or [{}])[0]
+    subs = (att.get("subattachments") or {}).get("data") or []
+    created = datetime.strptime(p["created_time"], "%Y-%m-%dT%H:%M:%S%z")
+    return {
+        "id": p["id"].split("_")[-1],
+        "iso": created.isoformat(),
+        "text": " ".join(filter(None, [p.get("message"), att.get("title"), att.get("description")])),
+        "has_image": bool(image_of(att) or any(image_of(s) for s in subs)),
+    }
+
+
 def main() -> int:
     try:
         token = read_token()
         page = graph(PAGE_ID, token, fields="name,username,link,followers_count")
-        posts = graph(f"{PAGE_ID}/posts", token, fields=FIELDS, limit=25).get("data", [])
+        posts = fetch_posts(token, TIP_POOL)
     except FacebookError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
@@ -221,8 +254,24 @@ def main() -> int:
         print("error: Facebook returned no usable posts; keeping the previous snapshot", file=sys.stderr)
         return 2
 
-    keep = {Path(ph["src"]).name for it in items for ph in it["photos"]}
-    keep |= {Path(it["cover"]["src"]).name for it in items if it["cover"]}
+    # Gift tips: posts matching each category, with one picture each.
+    cats = gift_tips.load_categories()
+    picks = gift_tips.pick([tip_view(p) for p in posts], cats)
+    built = {it["id"]: it for it in items}
+    raw = {p["id"].split("_")[-1]: p for p in posts}
+    tips = {}
+    for cid, ids in picks.items():
+        tips[cid] = []
+        for pid in ids:
+            item = built.get(pid) or build_post(raw[pid], max_photos=1)
+            if item and item["cover"]:
+                built[pid] = item
+                tips[cid].append(item)
+        print(f"  tips {cid:<12} {len(tips[cid])}")
+
+    shown = items + [it for its in tips.values() for it in its]
+    keep = {Path(ph["src"]).name for it in shown for ph in it["photos"]}
+    keep |= {Path(it["cover"]["src"]).name for it in shown if it["cover"]}
     for f in IMG_DIR.glob("*.webp"):
         if f.name not in keep:
             f.unlink()
@@ -236,6 +285,7 @@ def main() -> int:
             "followers": page.get("followers_count"),
         },
         "posts": items,
+        "tips": tips,
     }
     DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
     DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")

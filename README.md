@@ -17,9 +17,17 @@ One-page website of Knihkupka, knihkupectví v Novém Strašecí, following the 
 ### Facebook posts
 
 Posts are rendered into the page itself, not through Facebook's iframe.
-`scripts/fetch_facebook.py` reads the latest 12 posts of the Page through the Graph API,
-downloads their photos to `assets/fb/` (Facebook's image links expire) and writes
-`_data/facebook.json`. Neither is committed; they are created at build time.
+`scripts/fetch_facebook.py` reads up to the latest 100 posts of the Page through the Graph API,
+shows the newest 12, downloads referenced photos to `assets/fb/` (Facebook's image links expire)
+and writes `_data/facebook.json`. Neither is committed; they are created at build time.
+
+The same run looks through the last 100 posts for gift tips on `/vanocni-darky/`:
+`scripts/gift_tips.py` matches post texts against the keywords of each category in
+`_data/gift_categories.json` (which also holds the headings and text shown on the page) and
+keeps the three newest posts per category, under `"tips"` in `_data/facebook.json`.
+Check what it would pick with `python3 scripts/gift_tips.py`, or how a single text scores
+with `python3 scripts/gift_tips.py "Nová leporela pro nejmenší"`. To steer the picks, edit
+the keywords.
 
 `.github/workflows/pages.yml` runs that script, builds with Jekyll and deploys to GitHub
 Pages on every push to `master`, every two hours during the day, and on demand
@@ -34,7 +42,7 @@ GitHub e-mails a warning.
   page and sent as FAQPage data; `heading` sets an H1 different from the `<title>`.
 - `_data/shop.yml`: `listed_name` must match Firmy.cz and Google Maps; `profiles` (sameAs),
   `area_served` and `assortment` feed the BookStore data; `google` is the Business Profile
-  share link shown next to the directions.
+  link shown next to the directions.
 - `season`: the strip under the hero linking to a landing page; it hides itself after `until`.
 - `special_hours`: holiday hours, shown on the page and sent to Google and Seznam.
 - `_config.yml`: paste the Google Search Console and Seznam Webmaster verification codes.
