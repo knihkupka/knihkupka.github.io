@@ -1,0 +1,10 @@
+{%- comment -%}Questions from the page's `faq` front matter; the same list feeds FAQPage structured data in the layout.{%- endcomment -%}
+{%- if page.faq %}
+<h2 id="dotazy">{{ include.title | default: "Časté dotazy" }}</h2>
+<dl class="faq">
+  {%- for q in page.faq %}
+  <dt>{{ q.q }}</dt>
+  <dd>{{ q.a | markdownify }}</dd>
+  {%- endfor %}
+</dl>
+{%- endif %}

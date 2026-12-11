@@ -27,6 +27,20 @@ Pages on every push to `master`, every two hours during the day, and on demand
 the site is still published with the last saved posts and the run is marked failed, so
 GitHub e-mails a warning.
 
+### Search engines (SEO)
+
+- Landing pages in `_pages/`: `vanocni-darky.md` (gift tips), `jak-k-nam-dojet.md` (region and
+  D6, distance table), `en.md` (English). Questions in their `faq` front matter are shown on the
+  page and sent as FAQPage data; `heading` sets an H1 different from the `<title>`.
+- `_data/shop.yml`: `listed_name` must match Firmy.cz and Google Maps; `profiles` (sameAs),
+  `area_served` and `assortment` feed the BookStore data; `google` is the Business Profile
+  share link shown next to the directions.
+- `season`: the strip under the hero linking to a landing page; it hides itself after `until`.
+- `special_hours`: holiday hours, shown on the page and sent to Google and Seznam.
+- `_config.yml`: paste the Google Search Console and Seznam Webmaster verification codes.
+- IndexNow: after each push the workflow sends the sitemap URLs to Bing and Seznam.cz.
+  The key is the `*.txt` file in the root; it is public by design.
+
 ## Facebook token
 
 The build uses a **Page access token** for the Page "Knihkupectví v Novém Strašecí",

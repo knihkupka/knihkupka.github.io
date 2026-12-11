@@ -1,0 +1,21 @@
+{%- comment -%}Holiday opening hours from _data/shop.yml (special_hours); shows only dates from today on.{%- endcomment -%}
+{%- assign shop = site.data.shop -%}
+{%- assign today = site.time | date: '%Y%m%d' | plus: 0 -%}
+{%- assign upcoming = "" | split: "" -%}
+{%- for h in shop.special_hours -%}
+  {%- assign d = h.date | date: '%Y%m%d' | plus: 0 -%}
+  {%- if d >= today %}{% assign upcoming = upcoming | push: h %}{% endif -%}
+{%- endfor -%}
+{%- if upcoming.size > 0 %}
+<table class="hours hours--special">
+  <caption>{{ include.caption | default: "Svátky a výjimky" }}</caption>
+  <tbody>
+    {%- for h in upcoming %}
+    <tr>
+      <th scope="row">{{ h.date | date: '%-d. %-m.' }}</th>
+      <td>{% if h.closed %}zavřeno{% else %}{{ h.open }} – {{ h.close }}{% endif %}</td>
+    </tr>
+    {%- endfor %}
+  </tbody>
+</table>
+{%- endif %}

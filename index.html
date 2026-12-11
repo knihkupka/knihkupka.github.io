@@ -1,7 +1,10 @@
 ---
 layout: default
-title: Knihkupectví v Novém Strašecí
-description: "Knihkupectví na Komenského náměstí v Novém Strašecí: knihy pro děti, beletrie, odborné knihy, deskové hry a audioknihy. Objednáme na přání."
+title: Knihkupectví Nové Strašecí – knihy, hry a dárky
+description: "Nezávislé knihkupectví na náměstí v Novém Strašecí, kousek od D6: knihy pro děti i dospělé, deskové hry, audioknihy, dárkové poukázky. Objednáme na přání."
+alternates:
+  cs: /
+  en: /en/
 image:
   path: /assets/images/og.png
   width: 1200
@@ -20,7 +23,12 @@ body_class: home
     </div>
     <div class="hero__text">
       <h1 id="hero-title">Knihkupectví v&nbsp;Novém Strašecí</h1>
-      <p class="hero__lead">Knihy pro děti i&nbsp;dospělé, deskové hry a&nbsp;audioknihy. Najdete nás přímo na Komenského náměstí.</p>
+      <p class="hero__lead">Nezávislé knihkupectví s&nbsp;knihami pro děti i&nbsp;dospělé, deskovými hrami a&nbsp;audioknihami. Najdete nás přímo na Komenského náměstí, pár minut od dálnice D6.</p>
+      {%- assign today = site.time | date: '%Y%m%d' | plus: 0 %}
+      {%- assign season_end = shop.season.until | date: '%Y%m%d' | plus: 0 %}
+      {%- if shop.season and today <= season_end %}
+      <p class="season"><a href="{{ shop.season.link | relative_url }}"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span>{{ shop.season.text }}</span></a></p>
+      {%- endif %}
       <p class="status" id="status" data-hours="{{ shop.hours | jsonify | escape }}" hidden>
         <span class="status__dot" aria-hidden="true"></span><span class="status__text"></span>
       </p>
@@ -87,6 +95,7 @@ body_class: home
       <div class="about__intro">
         <p class="about__big">Máme hodně knih pro děti, nějakou tu beletrii i&nbsp;trochu toho odborného, také deskové hry a&nbsp;audioknihy.</p>
         <p>Pokud to půjde, objednáme na přání. <a href="mailto:{{ shop.email }}">Napište nám</a>, o&nbsp;co máte zájem. Zabalíme dárkově.</p>
+        <p>Jsme malé nezávislé knihkupectví, ne pobočka řetězce, takže sortiment skládáme podle sebe a&nbsp;s&nbsp;výběrem vám poradíme. Hledáte dárek? Mrkněte na <a href="{{ '/vanocni-darky/' | relative_url }}">tipy na dárky z&nbsp;knihkupectví</a>. Na náměstí v&nbsp;Novém Strašecí to je kousek ze Stochova, Lán i&nbsp;Řevničova a&nbsp;zhruba dvacet minut z&nbsp;Rakovníka, Kladna nebo Slaného: <a href="{{ '/jak-k-nam-dojet/' | relative_url }}">jak k&nbsp;nám dojet</a>.</p>
       </div>
       <div class="about__list">
         <ul class="assort">
@@ -133,11 +142,12 @@ body_class: home
           {%- endfor %}
         </tbody>
       </table>
-      <p class="visit__note">Změny otevírací doby, třeba o&nbsp;svátcích, hlásíme na Facebooku.</p>
+      {% include special-hours.html %}
+      <p class="visit__note">Změny otevírací doby, třeba o&nbsp;svátcích, hlásíme na Facebooku. Jedete z&nbsp;Rakovníka, Kladna, Slaného nebo po D6? <a href="{{ '/jak-k-nam-dojet/' | relative_url }}">Jak k&nbsp;nám dojet</a>.</p>
       <div class="visit__cols">
         <address>
           <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
-          <span>{{ shop.street }}<br>{{ shop.postal_code }} {{ shop.city }}<br><a href="{{ shop.map_link }}" rel="noopener">Naplánovat cestu</a></span>
+          <span>{{ shop.street }}<br>{{ shop.postal_code }} {{ shop.city }}<br><a href="{{ shop.map_link }}" rel="noopener">Naplánovat cestu</a>{% if shop.google %} · <a href="{{ shop.google }}" rel="noopener">Google Mapy</a>{% endif %}</span>
         </address>
         <ul class="contacts">
           <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:{{ shop.phone }}">{{ shop.phone_shown }}</a></li>

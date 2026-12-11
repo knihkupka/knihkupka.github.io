@@ -1,13 +1,22 @@
 {%- assign shop = site.data.shop -%}
 <!doctype html>
-<html lang="cs">
+<html lang="{{ page.html_lang | default: 'cs' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- Cookiebot must stay the first script: with data-blockingmode="auto" it blocks cookie-setting content until consent. -->
-  <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="7977d96e-4251-4c36-b67f-033e45cacaa4" data-blockingmode="auto" data-culture="CS" type="text/javascript"></script>
+  <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="7977d96e-4251-4c36-b67f-033e45cacaa4" data-blockingmode="auto" data-culture="{{ page.html_lang | default: 'cs' | upcase }}" type="text/javascript"></script>
   {% if page.robots %}<meta name="robots" content="{{ page.robots }}">{% endif %}
   {% seo %}
+  {%- if site.seznam_verification %}
+  <meta name="seznam-wmt" content="{{ site.seznam_verification }}">
+  {%- endif %}
+  {%- for alt in page.alternates %}
+  <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ alt[1] | absolute_url }}">
+  {%- endfor %}
+  {%- if page.alternates %}
+  <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
+  {%- endif %}
   <meta name="theme-color" content="#f7f1eb">
   <link rel="preload" href="{{ '/assets/fonts/literata-var-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/barlow-300-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
@@ -29,21 +38,25 @@
   </script>
   {%- endif %}
   {%- if page.schema %}
+  {%- assign daynames = "-,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday" | split: "," %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BookStore",
     "@id": {{ '/#knihkupectvi' | absolute_url | jsonify }},
-    "name": {{ shop.long_name | jsonify }},
-    "alternateName": {{ shop.name | jsonify }},
+    "name": {{ shop.listed_name | jsonify }},
+    "alternateName": [{{ shop.name | jsonify }}, {{ shop.long_name | jsonify }}],
     "description": {{ page.description | jsonify }},
-    "url": {{ site.url | jsonify }},
+    "slogan": {{ shop.excerpt | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }},
     "logo": {{ '/assets/images/logo-primary.svg' | absolute_url | jsonify }},
     "image": [
       {{ '/assets/images/shop/ulice.webp' | absolute_url | jsonify }},
       {{ '/assets/images/shop/vyloha-napis.webp' | absolute_url | jsonify }},
       {{ '/assets/images/shop/koutek.webp' | absolute_url | jsonify }},
-      {{ '/assets/images/og.png' | absolute_url | jsonify }}
+      {{ '/assets/images/shop/beletrie.webp' | absolute_url | jsonify }},
+      {{ '/assets/images/shop/hry.webp' | absolute_url | jsonify }},
+      {{ '/assets/images/shop/detske.webp' | absolute_url | jsonify }}
     ],
     "hasMap": {{ shop.map_link | jsonify }},
     "geo": { "@type": "GeoCoordinates", "latitude": {{ shop.geo.lat }}, "longitude": {{ shop.geo.lng }} },
@@ -55,18 +68,68 @@
       "streetAddress": {{ shop.street | jsonify }},
       "postalCode": {{ shop.postal_code | jsonify }},
       "addressLocality": {{ shop.city | jsonify }},
+      "addressRegion": "Středočeský kraj",
       "addressCountry": "CZ"
     },
+    "areaServed": [
+      {%- for a in shop.area_served %}
+      {"@type": {{ a.type | jsonify }}, "name": {{ a.name | jsonify }}}{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Sortiment a služby",
+      "itemListElement": [
+        {%- for a in shop.assortment %}
+        {"@type": "Offer", "itemOffered": {"@type": "Thing", "name": {{ a | jsonify }}}}{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]
+    },
+    "knowsLanguage": "cs",
     "openingHoursSpecification": [
-      {%- assign daynames = "-,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday" | split: "," -%}
       {%- assign first = true -%}
       {%- for h in shop.hours -%}{%- unless h.closed -%}
       {%- unless first %},{% endunless %}{% assign first = false %}
-      {"@type": "OpeningHoursSpecification", "dayOfWeek": [{% for d in h.days %}"https://schema.org/{{ daynames[d] }}"{% unless forloop.last %},{% endunless %}{% endfor %}], "opens": "{{ h.open | prepend: '0' | slice: -5, 5 }}", "closes": "{{ h.close }}"}
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": [{% for d in h.days %}"https://schema.org/{{ daynames[d] }}"{% unless forloop.last %},{% endunless %}{% endfor %}], "opens": "{{ h.open | prepend: '0' | slice: -5, 5 }}", "closes": "{{ h.close | prepend: '0' | slice: -5, 5 }}"}
       {%- endunless -%}{%- endfor %}
     ],
-    "sameAs": [{{ shop.facebook | jsonify }}]
+    {%- if shop.special_hours.size > 0 %}
+    "specialOpeningHoursSpecification": [
+      {%- for h in shop.special_hours %}
+      {"@type": "OpeningHoursSpecification", "validFrom": "{{ h.date }}", "validThrough": "{{ h.date }}", {% if h.closed %}"opens": "00:00", "closes": "00:00"{% else %}"opens": "{{ h.open | prepend: '0' | slice: -5, 5 }}", "closes": "{{ h.close | prepend: '0' | slice: -5, 5 }}"{% endif %}}{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+    ],
+    {%- endif %}
+    "sameAs": {{ shop.profiles | jsonify }}
   }
+  </script>
+  {%- endif %}
+  {%- if page.breadcrumb or page.faq %}
+  <script type="application/ld+json">
+  [
+    {%- if page.breadcrumb %}
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Knihkupka", "item": {{ '/' | absolute_url | jsonify }}},
+        {"@type": "ListItem", "position": 2, "name": {{ page.breadcrumb | jsonify }}, "item": {{ page.url | absolute_url | jsonify }}}
+      ]
+    }{% if page.faq %},{% endif %}
+    {%- endif %}
+    {%- if page.faq %}
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "about": {"@id": {{ '/#knihkupectvi' | absolute_url | jsonify }}},
+      "mainEntity": [
+        {%- for q in page.faq %}
+        {"@type": "Question", "name": {{ q.q | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ q.a | markdownify | strip | jsonify }}}}{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]
+    }
+    {%- endif %}
+  ]
   </script>
   {%- endif %}
 </head>
@@ -80,6 +143,7 @@
       </a>
       <nav class="bar__nav" id="hlavni-menu" aria-label="Hlavní">
         <a href="{{ '/' | relative_url }}#novinky">Novinky</a>
+        <a href="{{ '/vanocni-darky/' | relative_url }}"{% if page.url == '/vanocni-darky/' %} aria-current="page"{% endif %}>Dárky</a>
         <a href="{{ '/' | relative_url }}#o-nas">O nás</a>
         <a href="{{ '/' | relative_url }}#navsteva">Návštěva</a>
       </nav>
@@ -110,6 +174,9 @@
         <p class="foot__small">{{ shop.operator.note }}</p>
       </div>
       <ul class="foot__links">
+        <li><a href="{{ '/vanocni-darky/' | relative_url }}">Tipy na dárky z knihkupectví</a></li>
+        <li><a href="{{ '/jak-k-nam-dojet/' | relative_url }}">Knihkupectví pro Rakovnicko, Kladensko a Slánsko</a></li>
+        <li><a href="{{ '/en/' | relative_url }}" hreflang="en" lang="en">Bookshop near the D6 (English)</a></li>
         <li><a href="{{ '/privacy-policy/' | relative_url }}">Zásady ochrany osobních údajů</a></li>
         <li data-cookie-li hidden><button type="button" class="linkbtn" data-cookie-settings>Nastavení cookies</button></li>
       </ul>
