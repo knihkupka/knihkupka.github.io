@@ -39,7 +39,7 @@ Hledáte konkrétní titul? [Napište nám na WhatsApp]({{ shop.whatsapp }}), [e
 
 ## Otevírací doba před Vánoci
 
-{% include special-hours.html caption="Vánoce a svátky" %}
+{% include special-hours.html %}
 {% include hours.html caption="Běžná otevírací doba" %}
 
 Změny otevírací doby o&nbsp;svátcích hlásíme na [Facebooku]({{ shop.facebook }}).

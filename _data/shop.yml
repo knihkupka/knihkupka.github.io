@@ -62,11 +62,26 @@ season:
   text: "Vánoce: tipy na dárky z&nbsp;knihkupectví a&nbsp;dárkové poukázky"
   link: /vanocni-darky/
 
-# Holiday opening hours, shown on the page and sent to Google and Seznam.
+# Holiday opening hours, shown on the page, used by the "open now" line and sent to
+# Google and Seznam. They override the regular hours on the dates they cover and
+# disappear from the page after their last day.
+# Each entry: `date` (one day) or `from` + `to` (a range); `days` limits a range to
+# some weekdays (ISO numbers, 1 = Monday); `open` + `close`, or `closed: true`;
+# `label` replaces the date shown in the table.
 # Example:
-#   - { date: "2026-12-23", open: "8:30", close: "17:00" }
-#   - { date: "2026-12-24", closed: true }
-special_hours: []
+#   - { date: "2026-12-24", open: "9:00", close: "12:00" }
+#   - { from: "2026-12-25", to: "2026-12-27", closed: true }
+#   - { from: "2026-12-14", to: "2026-12-23", days: [6, 7], label: "So – Ne", open: "8:00", close: "12:00" }
+special_hours_title: Vánoční otevírací doba
+special_hours_note: Od 4.&nbsp;1. zase běžná otevírací doba.
+special_hours:
+  - { from: "2026-12-17", to: "2026-12-23", days: [1, 2, 3, 4, 5], label: "Po – Pá do 23. 12.", open: "8:30", close: "18:00" }
+  - { from: "2026-12-19", to: "2026-12-20", days: [6, 7], label: "So – Ne 19.–20. 12.", open: "8:00", close: "12:00" }
+  - { date: "2026-12-24", open: "9:00", close: "12:00" }
+  - { from: "2026-12-25", to: "2026-12-27", closed: true }
+  - { from: "2026-12-28", to: "2026-12-30", open: "8:30", close: "15:00" }
+  - { date: "2026-12-31", open: "8:30", close: "12:00" }
+  - { from: "2027-01-01", to: "2027-01-03", closed: true }
 
 # Opening hours; days are ISO weekday numbers (1 = Monday). Used by the table,
 # the "open now" line and schema.org data.

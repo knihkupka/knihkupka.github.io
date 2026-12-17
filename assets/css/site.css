@@ -373,6 +373,7 @@ small { font-size: inherit; }
 .season a:hover { background: var(--beige); }
 .hours--special { margin-top: 18px; }
 .hours--special caption { text-align: left; font-weight: 400; padding-bottom: 4px; font-size: 17px; }
+.hours-note { margin: 10px 0 0; font-size: 17px; }
 
 /* ---------- Cookiebot banner in brand colours (all three buttons equally prominent) ---------- */
 #CybotCookiebotDialog, #CybotCookiebotDialog * { font-family: var(--sans) !important; }
