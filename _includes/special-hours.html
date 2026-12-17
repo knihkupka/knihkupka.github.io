@@ -1,21 +1,37 @@
-{%- comment -%}Holiday opening hours from _data/shop.yml (special_hours); shows only dates from today on.{%- endcomment -%}
+{%- comment -%}Holiday opening hours from _data/shop.yml (special_hours); shows only entries that have not ended yet.{%- endcomment -%}
 {%- assign shop = site.data.shop -%}
 {%- assign today = site.time | date: '%Y%m%d' | plus: 0 -%}
 {%- assign upcoming = "" | split: "" -%}
 {%- for h in shop.special_hours -%}
-  {%- assign d = h.date | date: '%Y%m%d' | plus: 0 -%}
-  {%- if d >= today %}{% assign upcoming = upcoming | push: h %}{% endif -%}
+  {%- assign last = h.to | default: h.date | default: h.from | date: '%Y%m%d' | plus: 0 -%}
+  {%- if last >= today %}{% assign upcoming = upcoming | push: h %}{% endif -%}
 {%- endfor -%}
 {%- if upcoming.size > 0 %}
 <table class="hours hours--special">
-  <caption>{{ include.caption | default: "Svátky a výjimky" }}</caption>
+  <caption>{{ include.caption | default: shop.special_hours_title | default: "Svátky a výjimky" }}</caption>
   <tbody>
     {%- for h in upcoming %}
-    <tr>
-      <th scope="row">{{ h.date | date: '%-d. %-m.' }}</th>
+    {%- assign first = h.from | default: h.date -%}
+    {%- assign last = h.to | default: first -%}
+    {%- capture first_month %}{{ first | date: '%Y-%m' }}{% endcapture -%}
+    {%- capture last_month %}{{ last | date: '%Y-%m' }}{% endcapture -%}
+    {%- if h.label -%}
+      {%- assign label = h.label -%}
+    {%- elsif first == last -%}
+      {%- capture label %}{{ first | date: '%-d. %-m.' }}{% endcapture -%}
+    {%- elsif first_month == last_month -%}
+      {%- capture label %}{{ first | date: '%-d.' }}–{{ last | date: '%-d. %-m.' }}{% endcapture -%}
+    {%- else -%}
+      {%- capture label %}{{ first | date: '%-d. %-m.' }} – {{ last | date: '%-d. %-m.' }}{% endcapture -%}
+    {%- endif %}
+    <tr data-from="{{ first }}" data-to="{{ last }}"{% if h.days %} data-days="{{ h.days | join: ',' }}"{% endif %}>
+      <th scope="row">{{ label }}</th>
       <td>{% if h.closed %}zavřeno{% else %}{{ h.open }} – {{ h.close }}{% endif %}</td>
     </tr>
     {%- endfor %}
   </tbody>
 </table>
+{%- if shop.special_hours_note %}
+<p class="hours-note">{{ shop.special_hours_note }}</p>
+{%- endif %}
 {%- endif %}

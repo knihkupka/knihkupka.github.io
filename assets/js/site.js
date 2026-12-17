@@ -34,14 +34,29 @@
   const isoDay = (t) => ((new Date(t).getUTCDay() + 6) % 7) + 1;
 
   const status = $("#status");
-  let hours = [];
-  try { hours = JSON.parse(status?.dataset.hours || "[]"); } catch { hours = []; }
-  const slot = (t) => (isHoliday(t) ? null : hours.find((h) => !h.closed && h.days.includes(isoDay(t))));
+  const json = (v) => { try { return JSON.parse(v || "[]"); } catch { return []; } };
+  const hours = json(status?.dataset.hours);
+  const parseDate = (d) => { const [y, m, n] = d.split("-").map(Number); return Date.UTC(y, m - 1, n); };
+  // A special-hours entry (date, or from + to, optionally only some weekdays) covers day t.
+  const covers = (from, to, days, t) =>
+    t >= parseDate(from) && t <= parseDate(to || from) && (!days || days.includes(isoDay(t)));
+  const special = json(status?.dataset.special);
+  const specialFor = (t) => special.find((h) => covers(h.from || h.date, h.to, h.days, t));
+  const slot = (t) => {
+    const sp = specialFor(t);
+    if (sp) return sp.closed ? null : sp;
+    return isHoliday(t) ? null : hours.find((h) => !h.closed && h.days.includes(isoDay(t)));
+  };
 
   const updateStatus = () => {
     const now = pragueNow();
+    const rowDays = (tr) => (tr.dataset.days ? tr.dataset.days.split(",").map(Number) : null);
+    const specialRows = $$(".hours tr[data-from]");
+    const specialToday = specialRows.some((tr) => covers(tr.dataset.from, tr.dataset.to, rowDays(tr), now.date));
     $$(".hours tr").forEach((tr) => {
-      const today = tr.dataset.days.split(",").map(Number).includes(isoDay(now.date));
+      const today = tr.dataset.from
+        ? covers(tr.dataset.from, tr.dataset.to, rowDays(tr), now.date)
+        : !specialToday && !!tr.dataset.days && rowDays(tr).includes(isoDay(now.date));
       tr.classList.toggle("is-today", today);
       const th = $("th", tr);
       if (today && !$(".today", th)) th.insertAdjacentHTML("beforeend", ' <span class="today">dnes</span>');
@@ -50,7 +65,7 @@
     if (!status || !hours.length) return;
     const s = slot(now.date);
     let open = false, text = "";
-    if (isHoliday(now.date)) {
+    if (isHoliday(now.date) && !specialFor(now.date)) {
       text = "Dnes je státní svátek, otevírací dobu hlásíme na Facebooku.";
     } else if (s && now.min >= toMin(s.open) && now.min < toMin(s.close)) {
       open = true;
@@ -60,7 +75,11 @@
     } else {
       for (let k = 1; k <= 14; k++) {
         const t = now.date + k * DAY, n = slot(t);
-        if (n) { text = `Teď je zavřeno, otevíráme ${k === 1 ? "zítra" : IN_DAY[new Date(t).getUTCDay()]} v ${n.open}.`; break; }
+        if (n) {
+          const when = k === 1 ? "zítra" : k < 7 ? IN_DAY[new Date(t).getUTCDay()] : `${new Date(t).getUTCDate()}. ${new Date(t).getUTCMonth() + 1}.`;
+          text = `Teď je zavřeno, otevíráme ${when} v ${n.open}.`;
+          break;
+        }
       }
     }
     status.classList.toggle("is-open", open);

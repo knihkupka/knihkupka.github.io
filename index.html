@@ -29,7 +29,7 @@ body_class: home
       {%- if shop.season and today <= season_end %}
       <p class="season"><a href="{{ shop.season.link | relative_url }}"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span>{{ shop.season.text }}</span></a></p>
       {%- endif %}
-      <p class="status" id="status" data-hours="{{ shop.hours | jsonify | escape }}" hidden>
+      <p class="status" id="status" data-hours="{{ shop.hours | jsonify | escape }}" data-special="{{ shop.special_hours | jsonify | escape }}" hidden>
         <span class="status__dot" aria-hidden="true"></span><span class="status__text"></span>
       </p>
       <p class="hero__addr">

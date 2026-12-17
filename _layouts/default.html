@@ -96,7 +96,8 @@
     {%- if shop.special_hours.size > 0 %}
     "specialOpeningHoursSpecification": [
       {%- for h in shop.special_hours %}
-      {"@type": "OpeningHoursSpecification", "validFrom": "{{ h.date }}", "validThrough": "{{ h.date }}", {% if h.closed %}"opens": "00:00", "closes": "00:00"{% else %}"opens": "{{ h.open | prepend: '0' | slice: -5, 5 }}", "closes": "{{ h.close | prepend: '0' | slice: -5, 5 }}"{% endif %}}{% unless forloop.last %},{% endunless %}
+      {%- assign first = h.from | default: h.date %}
+      {"@type": "OpeningHoursSpecification", "validFrom": "{{ first }}", "validThrough": "{{ h.to | default: first }}", {% if h.days %}"dayOfWeek": [{% for d in h.days %}"https://schema.org/{{ daynames[d] }}"{% unless forloop.last %},{% endunless %}{% endfor %}], {% endif %}{% if h.closed %}"opens": "00:00", "closes": "00:00"{% else %}"opens": "{{ h.open | prepend: '0' | slice: -5, 5 }}", "closes": "{{ h.close | prepend: '0' | slice: -5, 5 }}"{% endif %}}{% unless forloop.last %},{% endunless %}
       {%- endfor %}
     ],
     {%- endif %}

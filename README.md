@@ -44,7 +44,9 @@ GitHub e-mails a warning.
   `area_served` and `assortment` feed the BookStore data; `google` is the Business Profile
   link shown next to the directions.
 - `season`: the strip under the hero linking to a landing page; it hides itself after `until`.
-- `special_hours`: holiday hours, shown on the page and sent to Google and Seznam.
+- `special_hours`: holiday hours (single dates or ranges, optionally per weekday), shown on the
+  page under `special_hours_title`, used by the "open now" line and sent to Google and Seznam.
+  Each entry hides itself after its last day; see the comment in `_data/shop.yml`.
 - `_config.yml`: paste the Google Search Console and Seznam Webmaster verification codes.
 - IndexNow: after each push the workflow sends the sitemap URLs to Bing and Seznam.cz.
   The key is the `*.txt` file in the root; it is public by design.
